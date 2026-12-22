@@ -7,6 +7,7 @@ Generador web de Gridfinity para cajoneras IKEA ALEX (o cualquier cajón). Dise�
 ## Qué hace
 
 - Rejillas ajustadas al cajón, con holgura configurable, relleno macizo al fondo y división según la cama de la impresora.
+- Enganches en cola de milano entre rejillas.
 - Cajas a medida con divisiones, pestaña para etiqueta, rampa y color.
 - Apilado por niveles, con borde apilable y tapa-rejilla.
 - Bandejas para miniaturas (con imán opcional), soportes de botes de pintura y columnas de peanas de 25, 28,5, 30, 32 y 40 mm.

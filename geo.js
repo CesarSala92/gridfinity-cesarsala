@@ -82,11 +82,11 @@
     if (memo.size > 60) memo.clear(); memo.set(key, out); return out;
   }
   // tapa plana tolerante a puntos alineados: triangula con una perturbación mínima y emite las coordenadas reales
-  function capJ(o, contour, holes, z) {
+  function capJ(o, contour, holes, z, down) {
     const pts = contour.slice(), idx = []; holes.forEach(h => { idx.push(pts.length); h.forEach(p => pts.push(p)); });
     const J = pts.map((p, i) => { const f = k => { const v = Math.sin(i * 12.9898 + k) * 43758.5453; return (v - Math.floor(v) - 0.5) * 4e-4; }; return [p[0] + f(1), p[1] + f(7)]; });
     const t = earcut(J.flat(), idx.length ? idx : null);
-    for (let i = 0; i < t.length; i += 3) { const [a, b, c] = [t[i], t[i + 1], t[i + 2]], s = (J[b][0] - J[a][0]) * (J[c][1] - J[a][1]) - (J[b][1] - J[a][1]) * (J[c][0] - J[a][0]); tri(o, [...pts[a], z], ...(s > 0 ? [[...pts[b], z], [...pts[c], z]] : [[...pts[c], z], [...pts[b], z]])); }
+    for (let i = 0; i < t.length; i += 3) { const [a, b, c] = [t[i], t[i + 1], t[i + 2]], s = (J[b][0] - J[a][0]) * (J[c][1] - J[a][1]) - (J[b][1] - J[a][1]) * (J[c][0] - J[a][0]); tri(o, [...pts[a], z], ...((s > 0) !== !!down ? [[...pts[b], z], [...pts[c], z]] : [[...pts[c], z], [...pts[b], z]])); }
   }
   // Suelo con dibujo: dz negativo graba, positivo da relieve
   function floorIcon(o, contour, z, ic, cx, cy, k, dz) {
@@ -116,16 +116,38 @@
   }
 
   // Rejilla de nx por ny celdas
+  // Enganche en cola de milano: medio ancho en la boca, medio ancho en la punta, largo, alto
+  const TAB = [0.9, 1.7, 2.6, 2.4], SLOT = [1.05, 1.9, 2.8, 2.6];
   // mg: relleno macizo [izquierda, derecha, frente, fondo]
-  function plate(nx, ny, mg = [0, 0, 0, 0]) {
-    const o = [], out = rr(-mg[0], -mg[2], nx * G + mg[1], ny * G + mg[3], 0.8), top = [], bot = [];
+  // lk: enganches en esos mismos lados; 1 saliente, -1 hueco, 0 nada. Van en los cruces entre celdas.
+  function plate(nx, ny, mg = [0, 0, 0, 0], lk = [0, 0, 0, 0]) {
+    const o = [], X = nx * G, Y = ny * G, out = rr(-mg[0], -mg[2], X + mg[1], Y + mg[3], 0.8), top = [], bot = [];
     const lv = [[2.85, 0], [2.15, 0.7], [2.15, 2.5], [0.25, PLATE]];
     for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
       const L = lv.map(([s, z]) => [rr(i * G + s, j * G + s, (i + 1) * G - s, (j + 1) * G - s, 4 - s), z]);
       loft(o, L, true); bot.push(L[0][0]); top.push(L[3][0]);
     }
-    loft(o, [[out, 0], [out, PLATE]]);
-    cap(o, out, bot, 0, false); cap(o, out, top, PLATE, true);
+    // cada lado en sentido antihorario: origen, dirección, número de celdas y normal hacia fuera
+    const n = out.length / 4, side = [[lk[1], X, 0, 0, 1, ny, 1, 0], [lk[3], X, Y, -1, 0, nx, 0, 1], [lk[0], 0, Y, 0, -1, ny, -1, 0], [lk[2], 0, 0, 1, 0, nx, 0, -1]];
+    const plain = [], cut = [], roofs = [];
+    side.forEach(([k, x, y, dx, dy, c, u, v], q) => {
+      const arc = out.slice(q * n, q * n + n); plain.push(...arc); cut.push(...arc);
+      if (k) for (let m = 1; m < c; m++) {
+        const at = (t, d) => [x + dx * (m * G + t) + u * d, y + dy * (m * G + t) + v * d];
+        if (k < 0) {
+          const [a, b, d] = SLOT, p = [at(-a, 0), at(-b, -d), at(b, -d), at(a, 0)];
+          cut.push(...p); plain.push(p[0], p[3]); roofs.push([p[0], p[3], p[2], p[1]]);
+        } else {
+          const [a, b, d, h] = TAB, p = [at(-a, -1), at(-a, 0), at(-b, d), at(b, d), at(a, 0), at(a, -1)];
+          loft(o, [[p, 0], [p, h]]); cap(o, p, [], 0, false); cap(o, p, [], h, true);
+        }
+      }
+    });
+    if (roofs.length) {
+      const zs = SLOT[3]; loft(o, [[cut, 0], [cut, zs]]); loft(o, [[plain, zs], [plain, PLATE]]);
+      roofs.forEach(p => cap(o, p, [], zs, false));
+    } else loft(o, [[plain, 0], [plain, PLATE]]);
+    capJ(o, cut, bot, 0, true); capJ(o, plain, top, PLATE);
     return o;
   }
   function strip(w, d) {
@@ -296,6 +318,6 @@
     e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
     return new Blob([...parts, ...dir, new Uint8Array(e.buffer)], { type: 'application/zip' });
   }
-  const api = { G, PLATE, rr, plate, strip, bin, lid, wall, piles, perPile, icon, iconSpots, lidSpot, wells, cells, holeD, floorZ, height, total, isWell, stl, zip };
+  const api = { G, PLATE, TAB, rr, plate, strip, bin, lid, wall, piles, perPile, icon, iconSpots, lidSpot, wells, cells, holeD, floorZ, height, total, isWell, stl, zip };
   if (typeof module !== 'undefined') module.exports = api; else root.Geo = api;
 })(typeof window !== 'undefined' ? window : globalThis);
