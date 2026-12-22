@@ -76,25 +76,25 @@
   function parts(d) {
     const M = new Map(), cr = colorRejilla(d), put = (key, o) => { const q = M.get(key); q ? q.q++ : M.set(key, { ...o, q: 1, cn: nombreColor(o.c) }); };
     if (d.rej !== 0) plates(d).forEach(p => put('r' + p.c, {
-      g: 0, c: cr, f: `rejilla_${p.c}_${p.w}x${p.h}`, n: `Rejilla ${p.c}`, k: 'r' + [p.w, p.h, p.mg, p.lk], m: () => Geo.plate(p.w, p.h, p.mg, p.lk),
+      g: 0, t: 'rejilla', c: cr, f: `rejilla_${p.c}_${p.w}x${p.h}`, n: `Rejilla ${p.c}`, k: 'r' + [p.w, p.h, p.mg, p.lk], m: () => Geo.plate(p.w, p.h, p.mg, p.lk),
       s: `${p.w}×${p.h} celdas, ${fmt(p.w * G + p.mg[0] + p.mg[1])} × ${fmt(p.h * G + p.mg[3])} mm` }));
     d.bins.forEach(b => {
       const { id, x, y, obj, n, l, lid, c, ...g } = b, k = JSON.stringify(g);
-      put(n + color(b) + k, { g: 1, c: color(b), f: name(b), n, k, m: () => Geo.bin(b), w: warns(b, d).length,
+      put(n + color(b) + k, { g: 1, t: b.kind, c: color(b), f: name(b), n, k, m: () => Geo.bin(b), w: warns(b, d).length,
         s: `${b.w}×${b.d} celdas, ${fmt(Geo.total({ ...b, lid: 0 }))} mm de alto${Geo.iconSpots(b).length ? ', con icono' : ''}` });
       if (lid) {
         const ic = Geo.lidSpot(b), kt = `t${b.w}x${b.d}${ic ? JSON.stringify([b.ic, b.is, b.it, b.im, b.iv]) : ''}`;
-        put(kt + color(b), { g: 2, c: color(b), f: `tapa_${b.w}x${b.d}`, n: `Tapa-rejilla ${b.w}×${b.d}`, k: kt, s: ic ? 'Con icono grabado' : 'Encaja en el borde de la caja', m: () => Geo.lid(b) });
+        put(kt + color(b), { g: 2, t: 'tapa', c: color(b), f: `tapa_${b.w}x${b.d}`, n: `Tapa-rejilla ${b.w}×${b.d}`, k: kt, s: ic ? 'Con icono grabado' : 'Encaja en el borde de la caja', m: () => Geo.lid(b) });
       }
     });
     return [...M.values()].sort((a, b) => a.g - b.g);
   }
   // Dos rejillas pequeñas que se enganchan y dos cajas que se apilan
   function prueba() {
-    const c = C.colorRejilla, p = (f, n, q, m) => ({ g: 3, c, cn: nombreColor(c), f, n, q, m, k: 'prueba-' + f, s: 'Prueba de ajuste' });
-    return [p('prueba_rejilla_saliente', 'Rejilla 1×2 con saliente', 1, () => Geo.plate(1, 2, [0, 0, 0, 0], [0, 1, 0, 0])),
-      p('prueba_rejilla_hueco', 'Rejilla 1×2 con hueco', 1, () => Geo.plate(1, 2, [0, 0, 0, 0], [-1, 0, 0, 0])),
-      p('prueba_caja_1x1', 'Caja 1×1 baja', 2, () => Geo.bin({ ...C0, w: 1, d: 1, u: 2 }))];
+    const c = C.colorRejilla, p = (f, n, q, t, m) => ({ g: 3, t, c, cn: nombreColor(c), f, n, q, m, k: 'prueba-' + f, s: 'Prueba de ajuste' });
+    return [p('prueba_rejilla_saliente', 'Rejilla 1×2 con saliente', 1, 'rejilla', () => Geo.plate(1, 2, [0, 0, 0, 0], [0, 1, 0, 0])),
+      p('prueba_rejilla_hueco', 'Rejilla 1×2 con hueco', 1, 'rejilla', () => Geo.plate(1, 2, [0, 0, 0, 0], [-1, 0, 0, 0])),
+      p('prueba_caja_1x1', 'Caja 1×1 baja', 2, 'caja', () => Geo.bin({ ...C0, w: 1, d: 1, u: 2 }))];
   }
 
   // Peso estimado: una capa maciza bajo la superficie y el resto con relleno
@@ -106,12 +106,12 @@
       v += (x * cx + y * cy + z * cz) / 6; a += Math.hypot(cx, cy, cz) / 2;
     }
     const m = Math.min(v, a * C.pared);
-    return (m + (v - m) * C.relleno) / 1000 * C.densidad * C.ajustePeso;
+    return (m + (v - m) * C.relleno) / 1000 * C.densidad;
   }
   const pesos = new Map();
   function medir(p) {
     if (!pesos.has(p.k)) { if (pesos.size > 800) pesos.clear(); pesos.set(p.k, gramos(p.m())); }
-    const g = pesos.get(p.k), h = g / C.gramosHora + C.minutosPieza / 60;
+    const [f, gh] = C.calibrado[p.t], g = pesos.get(p.k) * f, h = g / gh + C.minutosPieza / 60;
     return { ...p, gramos: g, horas: h, precio: Math.round((g * C.euroGramo + h * C.euroHora) * 100) / 100 };
   }
   // Presupuesto de un diseño {S: cajones, prueba: 0|1}

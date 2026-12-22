@@ -1,7 +1,7 @@
 // Ajustes de la tienda. Este es el único archivo que hay que tocar para cambiar precios, colores o plazos.
 (function (root) {
   const TIENDA = {
-    version: 'provisional-1',   // cámbiala cada vez que cambies un precio: se guarda con cada pedido
+    version: 'provisional-2',   // cámbiala cada vez que cambies un precio: se guarda con cada pedido
     provisional: true,          // true muestra el aviso «precios de prueba» en la web
     abierta: true,              // false deja diseñar, pero no enviar pedidos
     fabricante: '',             // nombre, dirección postal y contacto: obligatorio enseñarlo antes de abrir
@@ -20,8 +20,9 @@
     densidad: 1.24,             // g/cm³, PLA
     pared: 0.8,                 // mm de plástico macizo bajo cada superficie
     relleno: 0.15,
-    ajustePeso: 1,              // 1.1 suma un 10 %
-    gramosHora: 40,
+    // Por tipo de pieza: corrección del peso y gramos impresos por hora. Sale de laminar los ejemplos
+    // en PrusaSlicer (0,2 mm, 2 perímetros, 15 %); hay que confirmarlo con el laminador de la Centauri Carbon
+    calibrado: { rejilla: [0.87, 30], caja: [0.72, 40], tapa: [0.73, 40], minis: [0.71, 37], botes: [0.96, 28], pilas: [0.79, 31] },
     minutosPieza: 0,            // tiempo extra por pieza, para calentar y cambiar de capa
 
     cama: 256,                  // mm, Elegoo Centauri Carbon

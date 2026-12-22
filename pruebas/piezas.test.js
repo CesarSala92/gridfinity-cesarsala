@@ -18,7 +18,7 @@ const diseno = bins => P.clean({ S: [{ n: 'Mesa', W: 296, D: 522, H: 86, bins }]
 const una = { kind: 'caja', n: 'Caja', x: 0, y: 0, w: 2, d: 2, c: T.colores[0][1] };
 
 test('el peso de una pieza maciza coincide con su volumen', () => {
-  const g = P.gramos(Geo.strip(20, 1)); assert.ok(Math.abs(g / T.ajustePeso - 20 * Geo.PLATE * T.densidad / 1000) < .01);
+  const g = P.gramos(Geo.strip(20, 1)); assert.ok(Math.abs(g - 20 * Geo.PLATE * T.densidad / 1000) < .01);
 });
 test('las rejillas cubren el cajón y caben en la impresora', () => {
   for (const [W, D] of [[296, 522], [296, 423], [600, 423], [43, 43], [1200, 1200]]) for (const link of [0, 1]) {

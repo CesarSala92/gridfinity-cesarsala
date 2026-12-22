@@ -245,7 +245,7 @@ function bind(el,get,set){const cl=(i,v)=>Math.round(Math.min(+i.dataset.max,Mat
  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>set(b.dataset.t,get(b.dataset.t)?0:1))}
 function openEd(b,isNew){E={b:copy(b),isNew:!!isNew};form();$('ed').showModal();$('ed').scrollTop=0;solid()}
 $('ed').onclose=()=>{E=null;solid()};
-const precioPieza=b=>{const m=medir({k:'e'+JSON.stringify({...b,id:0,x:0,y:0,l:0,c:0,n:0}),m:()=>Geo.bin(b)}),t=b.lid?medir({k:`t${b.w}x${b.d}`,m:()=>Geo.lid(b)}):null;return euros(m.precio+(t?t.precio:0))+(t?' con tapa':'')};
+const precioPieza=b=>{const m=medir({t:b.kind,k:'e'+JSON.stringify({...b,id:0,x:0,y:0,l:0,c:0,n:0}),m:()=>Geo.bin(b)}),t=b.lid?medir({t:'tapa',k:`t${b.w}x${b.d}`,m:()=>Geo.lid(b)}):null;return euros(m.precio+(t?t.precio:0))+(t?' con tapa':'')};
 function form(){const b=E.b,d=D(),w=Geo.isWell(b),el=$('ef');let inner='';
  if(!w&&Geo.cells(b)[0]){const c=Geo.cells(b)[0];inner=`Cada hueco: ${fmt(c[2]-c[0])} × ${fmt(c[3]-c[1])} mm, ${fmt(Geo.height(b)-Geo.floorZ(b))} mm de fondo`}
  if(b.kind==='pilas')inner=`${b.w*b.d} ${b.w*b.d>1?'pilas':'pila'} de ${Geo.perPile(b)} peanas`;
