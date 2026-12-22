@@ -161,9 +161,9 @@
     return b;
   }
   function clean(j) {
-    const S = (Array.isArray(j && j.S) ? j.S : []).slice(0, 10).map((q, i) => {
+    const S = (Array.isArray(j && j.S) ? j.S : []).slice(0, 40).map((q, i) => {
       q = q || {};
-      const d = { id: uid(), n: txt(q.n, 'Cajón'), W: cn(q.W, 43, 1200, 296), D: cn(q.D, 43, 1200, 522), H: cn(q.H, 20, 400, 86), bed: C.cama, gap: cn(q.gap, 0, 10, 2), link: q.link === 0 ? 0 : 1, rej: q.rej === 0 ? 0 : 1, cr: enStock(q.cr, C.colorRejilla), ord: Date.now() + i, bins: [] };
+      const d = { id: uid(), n: txt(q.n, 'Cajón'), W: cn(q.W, 43, 1200, 296), D: cn(q.D, 43, 1200, 522), H: cn(q.H, 20, 400, 86), bed: C.cama, gap: cn(q.gap, 0, 10, 2), link: q.link === 0 ? 0 : 1, rej: q.rej === 0 ? 0 : 1, ped: q.ped ? 1 : 0, cr: enStock(q.cr, C.colorRejilla), ord: Date.now() + i, bins: [] };
       (Array.isArray(q.bins) ? q.bins : []).slice(0, 600).map(cleanBin).forEach(b => { if (b && free(d, b.x, b.y, b.w, b.d, b.l)) d.bins.push(b); });
       return d;
     });

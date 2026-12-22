@@ -48,7 +48,7 @@ canvas{display:block;width:100%;border-radius:14px;touch-action:pan-y;cursor:gra
 <main id="s2" hidden>
  <div id="done" class="card" role="status" hidden></div>
  <div id="ord">
-  <div class="card"><div class="big" id="sum"></div><p id="prov" class="warn" hidden>Precios de prueba: todavía no son definitivos.</p><dl id="tot"></dl><p id="plz"></p><div class="row"><button id="test" aria-pressed="false">Añadir prueba de ajuste</button></div><small>La prueba son dos rejillas pequeñas y dos cajas, para comprobar el encaje.</small></div>
+  <div class="card"><div class="big" id="sum"></div><div id="cuales"></div><p id="prov" class="warn" hidden>Precios de prueba: todavía no son definitivos.</p><dl id="tot"></dl><p id="plz"></p><div class="row"><button id="test" aria-pressed="false">Añadir prueba de ajuste</button></div><small>La prueba son dos rejillas pequeñas y dos cajas, para comprobar el encaje.</small></div>
   <form id="of" class="card" novalidate><div><h2>Tus datos</h2><p>No pagas ahora. César revisa tu pedido, te confirma el importe y el plazo, y pagas por Bizum.</p></div>
    <div class="f"><label>Nombre y apellidos<input name="nombre" autocomplete="name" maxlength="80" required></label><label>Teléfono (el de Bizum)<input name="telefono" type="tel" autocomplete="tel" maxlength="20" required></label><label>Correo<input name="correo" type="email" autocomplete="email" maxlength="120" required></label></div>
    <label>Dirección<input name="direccion" autocomplete="street-address" maxlength="160" required></label>
@@ -84,7 +84,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:760px;max-heig
 <dialog id="add" aria-label="Añadir pieza"><div class="top row sp"><h2 id="addt">Añadir pieza</h2><button data-close>Cerrar</button></div><div class="in"><button class="go" id="fresh">Crear una caja a medida</button><div id="lib"></div></div></dialog>
 <dialog id="ed" aria-label="Editor de cajas"><div class="top"><div class="row sp" style="margin-bottom:8px"><h2>Editor de cajas</h2><button data-close>Cancelar</button></div><div id="ehost" style="height:min(27vh,250px)"></div><div id="esum" style="margin-top:8px"></div></div><div class="in" id="ef"></div><div class="foot"><button id="etpl">A Mis cajas</button><button class="go" id="eok">Aplicar</button></div></dialog>
 
-<script src="earcut.js"></script><script src="geo.js"></script><script src="tarifas.js"></script><script src="piezas.js"></script>
+<script src="earcut.js"></script><script src="geo.js"></script><script src="tarifas.js"></script><script src="piezas.js"></script><script src="ejemplos.js"></script>
 <script src="three.min.js"></script>
 <script>
 {
@@ -102,8 +102,7 @@ const PRE=[
 const GRUPOS=[['Escritorio',[13,17,14,15,16,18,8]],['Pequeñas piezas y aficiones',[5,6,7,0,1,2,3,4,9,10,11,12]]];
 const DR=[['ALEX 5 cajones, bajo',296,522,86],['ALEX 5 cajones, alto',296,522,132],['ALEX 9 cajones (mide el alto)',296,423,86],['ALEX con ruedas, bajo',600,423,66]];
 const mk=(p,x,y,o)=>({...copy(p),id:uid(),x,y,...o}),P=(i,x,y,o)=>mk(PRE[i],x,y,o);
-const sample=()=>{const[n,,b,w,k]=['#ff7a1a','#3fa34d','#8a5a3b','#f4f4f2','#2b2f33'];return[
- {id:uid(),n:'Escritorio',W:296,D:522,H:86,bed:TIENDA.cama,gap:2,link:1,rej:1,ord:0,bins:[P(13,0,0,{c:n}),P(17,0,2,{c:w}),P(14,4,0,{c:w}),P(15,4,3,{c:k}),P(16,0,4,{c:w}),P(18,4,6,{c:n})]}]};
+const sample=()=>clean({S:EJEMPLOS}).S;
 const up=d=>{d.bed=TIENDA.cama;if(d.rej==null)d.rej=1;return d};
 let S=null,T=[],cur=0,sel=null,step=1,lev=0,v3d=false,hist=[],fut=[],demo=false,cell=null,E=null;
 const LS='gf-tienda-v1';
@@ -128,14 +127,14 @@ function shape(b,x,y,s,on,bad){const k=s/G,W=b.w*G-.5,H=b.d*G-.5,X=v=>x*s+(v+.25
  let o=`<rect x="${X(0)}" y="${Y(H)}" width="${W*k}" height="${H*k}" rx="${3.75*k}" fill="${col(b)}" stroke="${on?'#0b2a33':'#fff'}" stroke-width="${on?3.5:1}"/>`;
  if(Geo.isWell(b)){const r=Geo.holeD(b)/2*k;Geo.wells(b).forEach(p=>o+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${r}" fill="${ov}" fill-opacity=".28"/>`)}
  else if(b.kind==='pilas')Geo.piles(b).forEach(p=>{const R=p.d/2*k;[1,.72].forEach((f,i)=>o+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${R*f}" fill="${ov}" fill-opacity="${i?.12:.28}"/>`);if(s>19)o+=`<text x="${X(p.x)}" y="${Y(p.y)+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="${ov}">${fmt(p.d-.8)}</text>`});
- else{Geo.cells(b).forEach(c=>{const w=Math.max(0,c[2]-c[0])*k,h=Math.max(0,c[3]-c[1])*k;o+=`<rect x="${X(c[0])}" y="${Y(c[3])}" width="${w}" height="${h}" rx="${2*k}" fill="${ov}" fill-opacity=".2"/>`;if(b.label)o+=`<rect x="${X(c[0])}" y="${Y(c[3])}" width="${w}" height="${Math.min(12*k,h*.4)}" fill="#fff" fill-opacity=".55"/>`});
+ else{Geo.cells(b).forEach(c=>{const w=Math.max(0,c[2]-c[0])*k,h=Math.max(0,c[3]-c[1])*k;o+=`<rect x="${X(c[0])}" y="${Y(c[3])}" width="${w}" height="${h}" rx="${2*k}" fill="${ov}" fill-opacity="${col(b)==='#f4f4f2'?.09:.12}"/>`;if(b.label)o+=`<rect x="${X(c[0])}" y="${Y(c[3])}" width="${w}" height="${Math.min(12*k,h*.4)}" fill="#fff" fill-opacity=".55"/>`});
   if(b.ic){const I=Geo.icon(b),L=Geo.lidSpot(b);if(I&&!b.lid)Geo.iconSpots(b).forEach(q=>o+=`<path d="${ipath(I,q[3]*k,X(q[1]),Y(q[2]))}" fill="${ov}" fill-opacity=".75" fill-rule="evenodd"/>`);if(L)o+=`<path d="${ipath(I,L.k*k,X(L.x),Y(L.y))}" fill="${ov}" fill-opacity=".75" fill-rule="evenodd"/>`}
   if(b.lid)for(let i=0;i<b.w;i++)for(let j=0;j<b.d;j++)o+=`<rect x="${(x+i)*s+s*.12}" y="${(y+j)*s+s*.12}" width="${s*.76}" height="${s*.76}" rx="${s*.08}" fill="none" stroke="${ov}" stroke-opacity=".55"/>`}
  if(bad)o+=`<circle cx="${x*s+11}" cy="${y*s+11}" r="9" fill="#0b2a33"/><text x="${x*s+11}" y="${y*s+16}" text-anchor="middle" font-size="14" font-weight="700" fill="#ffd166">!</text>`;
  return o}
 const thumb=b=>{const s=Math.min(76/b.w,58/b.d,24);return`<svg width="${b.w*s}" height="${b.d*s}" aria-hidden="true">${shape(b,0,0,s)}</svg>`};
 function draw(){const d=D(),X=nx(d),Y=ny(d),full=$('s1').clientWidth-32;if(full<50)return;
- cs=Math.max(17,Math.min((full-12)/X,Math.max(300,innerHeight-405)/Y,54));
+ cs=Math.max(17,Math.min((full-12)/X,Math.max(300,innerHeight-432)/Y,54));
  const w=X*cs,h=Y*cs,s=$('plan');s.setAttribute('width',w+12);s.setAttribute('height',h+26);s.setAttribute('viewBox',`-6 -6 ${w+12} ${h+26}`);
  let o=`<rect x="-6" y="-6" width="${w+12}" height="${h+12}" rx="5" fill="#fff"/>`;
  for(let i=0;i<X;i++)for(let j=0;j<Y;j++)o+=`<rect x="${i*cs+1.5}" y="${j*cs+1.5}" width="${cs-3}" height="${cs-3}" rx="${cs*.1}" fill="#c8d8dd"/>`;
@@ -169,7 +168,7 @@ function drop(t){const b=place(mk(t,0,0,{l:lev}),cell);if(!b){say('No queda siti
  if(b.nx===undefined){delete b.nx;delete b.ny}act(()=>{D().bins.push(b);sel=b.id});return true}
 function bar(){const b=B(),d=D(),el=$('bar');
  if(!b||b.l!==lev){const bad=d.bins.filter(b=>warns(b,d).length).length;
-  el.innerHTML=`<div class="row"><button class="go" id="badd" style="flex:1">+ Añadir pieza</button><button id="bfill">Rellenar huecos</button></div><p style="margin-top:8px">${demo?'Distribución de ejemplo. ':''}${bad?`<span class="warn">${bad} con avisos (!). </span>`:''}Toca una pieza para moverla o editarla, o un hueco para añadir. Con <b>?</b> abres la guía.</p>`;
+  el.innerHTML=`<div class="row"><button class="go" id="badd" style="flex:1">+ Añadir pieza</button><button id="bfill">Rellenar huecos</button></div><p style="margin-top:8px"><b>Este cajón: ${euros(presupuesto({S:[d]}).piezas)}</b>, sin preparación ni envío. ${demo?'Es un ejemplo: cámbialo a tu gusto. ':''}${bad?`<span class="warn">${bad} con avisos (!). </span>`:''}Toca una pieza para moverla o editarla, o un hueco para añadir. Con <b>?</b> abres la guía.</p>`;
   $('badd').onclick=()=>openAdd(null);$('bfill').onclick=fillup;return}
  el.innerHTML=`<div class="card"><div><div class="big">${esc(b.n)}</div><p>${count(b)} · ${size(b)}</p>${wl(warns(b,d))}</div><div class="act"><button class="go" id="bed">Editar</button>${b.lip?'<button id="bup">Encima</button>':''}<button id="bdup">Duplicar</button><button id="brot">Girar</button><button id="bdel">Borrar</button></div></div>`;
  $('bed').onclick=()=>openEd(b);$('bdel').onclick=del;
@@ -288,32 +287,37 @@ function dims(){const d=D(),p=DR.findIndex(q=>q[1]===d.W&&q[2]===d.D&&q[3]===d.H
  const fit=()=>{const n=d.bins.length;d.bins=d.bins.filter(b=>b.x+b.w<=nx(d)&&b.y+b.d<=ny(d));if(n>d.bins.length)say(`Se han quitado ${n-d.bins.length} piezas que ya no cabían. Puedes deshacerlo.`)};
  bind($('dim'),k=>d[k],(k,v)=>act(()=>{d[k]=v;fit()}));
  $('f-dn').onchange=e=>act(()=>{d.n=e.target.value.trim()||'Cajón'});$('f-pre').onchange=e=>{const q=DR[e.target.value];if(q)act(()=>{[,d.W,d.D,d.H]=q;fit()})};
- $('dkit').onclick=()=>act(()=>{if(demo)S=[];S.push(kit());cur=S.length-1;sel=null;lev=0;step=1});
- $('ddup').onclick=()=>act(()=>{const c=copy(d);c.id=uid();c.n+=' 2';c.ord=Date.now();S.push(c);cur=S.length-1;sel=null});
+ $('dkit').onclick=()=>act(()=>{S.push(kit());cur=S.length-1;sel=null;lev=0;step=1});
+ $('ddup').onclick=()=>act(()=>{const c=copy(d);c.id=uid();c.n+=' 2';c.ord=Date.now();c.ped=0;S.push(c);cur=S.length-1;sel=null});
  $('dclr').onclick=()=>{act(()=>{d.bins=[];sel=null;lev=0});say('Cajón vacío. Puedes deshacerlo.')};$('ddel').onclick=()=>{act(()=>{S.splice(cur,1);cur=0;sel=null;lev=0});say('Cajón borrado. Puedes deshacerlo.')}}
 function tabs(){$('tabs').innerHTML=S.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===cur}">${esc(d.n)}</button>`).join('')+'<button id="newd">+ Cajón</button>';
  $('tabs').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;sel=null;lev=0;all()});
+ {const t=$('tabs'),a=t.querySelector('[aria-pressed=true]');if(a)t.scrollLeft=a.offsetLeft-t.offsetLeft-(t.clientWidth-a.offsetWidth)/2}
  $('newd').onclick=()=>act(()=>{const d=D();S.push({id:uid(),n:'Cajón '+(S.length+1),W:d.W,D:d.D,H:d.H,bed:d.bed,gap:d.gap,link:d.link,rej:d.rej,cr:d.cr,ord:Date.now(),bins:[]});cur=S.length-1;sel=null;lev=0;step=0})}
 
 /* pedido */
-const nota=()=>{const p=presupuesto({S,prueba});$('np').textContent=p.n?euros(p.total):'';return p};
+/* entran los cajones marcados; si no hay ninguno, el que se está viendo */
+const enPedido=()=>{const m=S.filter(d=>d.ped);return m.length?m:[D()]};
+const nota=()=>{const p=presupuesto({S:enPedido(),prueba});$('np').textContent=p.n?euros(p.total):'';return p};
 /* plano de montaje de las rejillas, con el fondo del cajón arriba */
 const plano=d=>{const m=mar(d),k=150/Math.max(d.W,d.D);return `<svg class="map" width="${d.W*k+4}" height="${d.D*k+4}" role="img" aria-label="Montaje de las rejillas, con el fondo del cajón arriba"><rect x="1" y="1" width="${d.W*k+2}" height="${d.D*k+2}" fill="#fff"/>${plates(d).map(p=>{const x=2+(p.x*G+(p.x?m.x/2:0))*k+.7,y=2+(p.y*G+(p.y?m.y:0))*k+.7,w=(p.w*G+p.mg[0]+p.mg[1])*k-1.4,h=(p.h*G+p.mg[3])*k-1.4;return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#7fd6ca"/>${p.mg[3]?`<rect x="${x}" y="${y}" width="${w}" height="${p.mg[3]*k}" fill="#0b2a33" fill-opacity=".6"/>`:''}<text x="${x+w/2}" y="${y+h/2+7}" text-anchor="middle" font-size="18" font-weight="700" fill="#0b2a33">${p.c}</text>`}).join('')}${plates(d).map(p=>{const X=2+(p.x*G+(p.x?m.x/2:0)+p.mg[0])*k,Y=2+(p.y*G+(p.y?m.y:0)+p.mg[3])*k,o=[];if(p.lk[1])for(let i=1;i<p.h;i++){const x=X+p.w*G*k,y=Y+i*G*k;o.push(`<path d="M${x-1} ${y-1.4}L${x+4.5} ${y-3}V${y+3}L${x-1} ${y+1.4}z"/>`)}if(p.lk[2])for(let i=1;i<p.w;i++){const x=X+i*G*k,y=Y+p.h*G*k;o.push(`<path d="M${x-1.4} ${y-1}L${x-3} ${y+4.5}H${x+3}L${x+1.4} ${y-1}z"/>`)}return o.join('')}).join('').replace(/<path /g,'<path fill="#e4512f" ')}</svg>`};
 function list(){const p=nota(),fila=(a,b,c='')=>`<dt class="${c}">${a}</dt><dd class="eur ${c}">${b}</dd>`;
  $('sum').textContent=p.n?`${p.n} piezas`:'Tu pedido está vacío';$('prov').hidden=!TIENDA.provisional;$('plz').textContent=TIENDA.plazo?`Plazo aproximado: ${TIENDA.plazo}.`:'';
  $('tot').innerHTML=p.n?p.cajones.map(c=>fila(esc(c.d.n),euros(c.piezas.reduce((a,q)=>a+q.q*q.precio,0)))).join('')+(p.extra.length?fila('Prueba de ajuste',euros(p.extra.reduce((a,q)=>a+q.q*q.precio,0))):'')+fila('Preparación',euros(p.preparacion))+(p.ajuste?fila('Hasta el pedido mínimo',euros(p.ajuste)):'')+fila('Envío',p.sinEnvio?'por confirmar':euros(p.envio))+fila(`Total estimado <small>${esc([TIENDA.iva,p.sinEnvio?'sin envío':''].filter(Boolean).join(', '))}</small>`,euros(p.total),'big'):'';
+ const dentro=enPedido();$('cuales').innerHTML=S.length>1?`<p>¿Qué cajones quieres pedir?</p><div class="row" style="margin-top:8px">${S.map((d,i)=>`<button data-p="${i}" aria-pressed="${dentro.includes(d)}">${dentro.includes(d)?'✓ ':''}${esc(d.n)}</button>`).join('')}</div>`:'';
+ $('cuales').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const i=+b.dataset.p,q=S[i];if(dentro.includes(q)&&dentro.length===1)return say('El pedido necesita al menos un cajón.');act(()=>{dentro.forEach(d=>{d.ped=1});q.ped=q.ped?0:1});$('cuales').querySelector(`[data-p="${i}"]`).focus({preventScroll:true})});
  $('test').setAttribute('aria-pressed',!!prueba);$('test').textContent=prueba?'Prueba de ajuste añadida':'Añadir prueba de ajuste';
- $('medt').textContent='He medido por dentro y son correctas estas medidas: '+S.map(d=>`${d.n}, ${fmt(d.W)} × ${fmt(d.D)} × ${fmt(d.H)} mm`).join('; ')+'.';
+ $('medt').textContent='He medido por dentro y son correctas estas medidas: '+enPedido().map(d=>`${d.n}, ${fmt(d.W)} × ${fmt(d.D)} × ${fmt(d.H)} mm`).join('; ')+'.';
  $('send').disabled=!p.n||!TIENDA.abierta||enviando;$('send').textContent=!TIENDA.abierta?'Pedidos en pausa':enviando?'Enviando…':'Enviar pedido';
  $('parts').innerHTML=p.cajones.map(c=>`<li class="t"><h2>${esc(c.d.n)}</h2>${c.d.rej?plano(c.d)+`<small>Plano de montaje visto desde arriba. La franja oscura es relleno y va al fondo del cajón.</small>`:''}</li>`+c.piezas.map(q=>`<li><span class="big">${q.q}×</span><div><b><i class="dot" style="background:${q.c}"></i>${esc(q.n)}</b><small>${q.s}, ${q.cn.toLowerCase()}${q.w?' <span class="warn">revisar</span>':''}</small></div><span class="eur">${euros(q.q*q.precio)}</span></li>`).join('')).join('');return p}
 $('test').onclick=()=>{prueba=prueba?0:1;persist();all()};
 let enviando=false,clave=null;
-$('of').onsubmit=async e=>{e.preventDefault();if(enviando)return;const f=e.target,v=Object.fromEntries(new FormData(f)),err=(t,k)=>{$('oerr').textContent=t;if(k)f.elements[k].focus()},p=presupuesto({S,prueba});err('');
+$('of').onsubmit=async e=>{e.preventDefault();if(enviando)return;const f=e.target,v=Object.fromEntries(new FormData(f)),err=(t,k)=>{$('oerr').textContent=t;if(k)f.elements[k].focus()},p=presupuesto({S:enPedido(),prueba});err('');
  if(p.avisos)return err('Hay piezas con avisos, marcadas con «revisar». Corrígelas en Distribuir antes de enviar.');
  for(const[k,t]of[['nombre','tu nombre'],['telefono','tu teléfono'],['correo','tu correo'],['direccion','tu dirección'],['cp','el código postal'],['ciudad','la localidad'],['provincia','la provincia']])if(!v[k].trim())return err(`Falta ${t}.`,k);
  if(!/^\+?[\d\s-]{9,}$/.test(v.telefono.trim()))return err('Revisa el teléfono.','telefono');if(!f.elements.correo.validity.valid)return err('Revisa el correo.','correo');if(!/^\d{5}$/.test(v.cp.trim()))return err('El código postal tiene cinco cifras.','cp');
  if(!v.medido)return err('Confirma que has medido el cajón.','medido');if(!v.acepto)return err('Marca la casilla sobre las piezas a medida.','acepto');
- const{medido,acepto,web,...cliente}=v,diseno={S,prueba},huella=JSON.stringify([cliente,diseno]);if(!clave||clave.h!==huella)clave={h:huella,id:crypto.randomUUID()};/* si se reintenta, el servidor no lo duplica */
+ const{medido,acepto,web,...cliente}=v,diseno={S:enPedido(),prueba},huella=JSON.stringify([cliente,diseno]);if(!clave||clave.h!==huella)clave={h:huella,id:crypto.randomUUID()};/* si se reintenta, el servidor no lo duplica */
  enviando=true;list();let r=null;
  try{const q=await fetch('api/pedidos',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({clave:clave.id,web,cliente,diseno,total:p.total,tarifas:TIENDA.version})});r=await q.json().catch(()=>null);if(!q.ok||!r||!r.numero)throw Error(r&&r.error||'')}catch(x){enviando=false;list();return err((x instanceof TypeError?'':x.message)||'No se ha podido enviar. Tu diseño sigue guardado: prueba de nuevo en un momento.')}
  enviando=false;clave=null;f.reset();list();$('ord').hidden=true;$('done').hidden=false;

@@ -24,7 +24,7 @@ function validar(j) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cliente.correo)) return { mal: 'Revisa el correo.' };
   if (!/^\d{5}$/.test(cliente.cp)) return { mal: 'Revisa el código postal.' };
   if (!/^[0-9a-f-]{36}$/i.test(j.clave || '')) return { mal: 'Pedido no válido.' };
-  if (!d || !Array.isArray(d.S) || !d.S.length || d.S.length > 10 || d.S.some(q => !q || !Array.isArray(q.bins) || q.bins.length > 600)) return { mal: 'El diseño no es válido.' };
+  if (!d || !Array.isArray(d.S) || !d.S.length || d.S.length > 40 || d.S.some(q => !q || !Array.isArray(q.bins) || q.bins.length > 600)) return { mal: 'El diseño no es válido.' };
   const total = Number(j.total);
   return { cliente, diseno: { S: d.S, prueba: d.prueba ? 1 : 0 }, total: Number.isFinite(total) && total >= 0 && total < 1e5 ? Math.round(total * 100) / 100 : 0, tarifas: texto(j.tarifas, 40) };
 }

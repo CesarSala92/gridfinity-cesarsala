@@ -57,3 +57,11 @@ test('el ZIP lleva una carpeta por color, sin nombres repetidos y con hoja de tr
   assert.equal(new Set(F).size, F.length); assert.ok(F.includes('HOJA-DE-TRABAJO.txt'));
   F.filter(f => f.endsWith('.stl')).forEach(f => assert.match(f, /^(naranja|negro)\/\d+x_/));
 });
+test('los ejemplos vienen llenos, sin avisos y con colores en stock', () => {
+  const E = require('../ejemplos.js'), q = P.clean({ S: E }); assert.equal(E.length, 5);
+  q.S.forEach((d, i) => {
+    assert.equal(d.bins.length, E[i].bins.length, d.n); assert.equal(d.bins.reduce((a, b) => a + b.w * b.d, 0), P.nx(d) * P.ny(d), d.n);
+    d.bins.forEach((b, j) => { assert.deepEqual(P.warns(b, d), [], b.n); assert.equal(b.c, E[i].bins[j].c); });
+    assert.equal(P.presupuesto({ S: [d] }).sinEnvio, false, d.n);
+  });
+});

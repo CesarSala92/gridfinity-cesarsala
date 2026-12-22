@@ -17,6 +17,7 @@ Antes de abrir: poner `provisional: false`, rellenar `fabricante` y `plazo`, y a
 - `panel.html`: panel de César, en `/panel`
 - `tarifas.js`: precios, colores y cama de la impresora
 - `piezas.js`: reglas del diseño, lista de piezas, precio y ZIP por color
+- `ejemplos.js`: los cinco cajones con los que se abre la tienda
 - `geo.js`: geometría de las piezas y exportación a STL y ZIP
 - `servidor/`: recepción de pedidos (Cloudflare Workers y D1)
 - `pruebas/`: pruebas automáticas
