@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gridfinity ALEX</title>
+<title>Gridfinity César Sala</title>
 <meta name="description" content="Diseña cajones Gridfinity para IKEA ALEX, con cajas apilables, bandejas de miniaturas e iconos grabados, y descarga los STL.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -9,7 +9,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a3743;--deep:#072832}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:76px}
-h1,h2,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;line-height:1.1;margin:0}h1{font-size:24px;white-space:nowrap}h2,.big{font-size:23px}p{margin:0;color:var(--soft)}small{font-size:14px;color:var(--soft)}
+h1,h2,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;line-height:1.1;margin:0}h1{font-size:24px}h2,.big{font-size:23px}p{margin:0;color:var(--soft)}small{font-size:14px;color:var(--soft)}
 main,header,#tabs{width:100%;max-width:760px;margin:auto;padding-inline:16px}
 button,select,input{font:inherit;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:0 13px;max-width:100%}
 button{cursor:pointer;font-weight:600}button:disabled{opacity:.35;cursor:default}
@@ -25,7 +25,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--deep);border-top:1px solid va
 nav button{flex:1;max-width:240px;border-color:transparent;padding:0 6px}
 #toast{position:fixed;left:16px;right:16px;bottom:74px;margin:auto;max-width:460px;background:#fff;color:var(--dark);border-radius:10px;padding:11px 14px;font-weight:600;z-index:20;box-shadow:0 5px 18px #0006}
 </style>
-<header><div><h1>Gridfinity ALEX</h1><small id="saved"></small></div><div class="row"><button id="undo" aria-label="Deshacer">↶</button><button id="redo" aria-label="Rehacer">↷</button><button id="help" aria-label="Guía de uso">?</button></div></header>
+<header><div><h1>Gridfinity César Sala</h1><small id="saved"></small></div><div class="row"><button id="undo" aria-label="Deshacer">↶</button><button id="redo" aria-label="Rehacer">↷</button><button id="help" aria-label="Guía de uso">?</button></div></header>
 <div id="tabs" aria-label="Cajones"></div>
 <style>
 #lv{min-height:44px;margin-bottom:8px}#lv button{min-height:40px}
@@ -43,6 +43,8 @@ canvas{display:block;width:100%;border-radius:14px;touch-action:pan-y;cursor:gra
 <main id="s2" hidden>
  <div class="card"><div><div class="big" id="sum"></div><p>Todo sale en posición de impresión y sin soportes.</p></div><div class="row"><button class="go" id="zip1">ZIP de este cajón</button><button id="zipA">ZIP de todos</button><button id="test">Prueba de ajuste</button></div><small>Imprime antes la prueba: dos rejillas pequeñas que se enganchan y dos cajas que se apilan.</small></div>
  <ul id="parts"></ul><p style="font-size:14px;margin-top:18px">Proyecto personal, sin relación con IKEA. Gridfinity es un sistema creado por Zack Freedman.</p></main>
+<style>#foot{max-width:760px;margin:auto;padding:22px 16px 18px;font-size:14px;color:var(--soft);text-align:center}#foot a{color:#fff;font-weight:600;display:inline-block;padding:10px 4px}</style>
+<footer id="foot">Creado por César Sala · <a href="https://www.linkedin.com/in/cesarsala" target="_blank" rel="noopener">LinkedIn</a></footer>
 <nav aria-label="Pasos"><button data-go="0">Cajón</button><button data-go="1">Distribuir</button><button data-go="2">Imprimir</button></nav>
 <div id="toast" role="status" hidden></div>
 <style>
@@ -344,7 +346,7 @@ let dl;(async()=>{if(web){dl=viaA;return}try{dl=window.claude&&window.claude.use
 if(web)$('saved').textContent='Se guarda en este navegador';
 async function save(filename,data){if(!dl)return say(dl===null?'Aquí no se puede descargar. Abre esta página en el navegador con tu cuenta.':'Preparando las descargas, prueba en un momento.');
  try{await dl.save({filename,data});say('Descargado: '+filename)}catch(e){say(e.code==='declined'?'Descarga cancelada.':e.code==='rate_limited'?'Espera unos segundos y vuelve a probar.':'Esta app no deja guardar el archivo. Abre la página en el ordenador.')}}
-$('zip1').onclick=()=>save(`gridfinity_${slug(D().n)}.zip`,pack([D()]));$('zipA').onclick=()=>save('gridfinity_alex.zip',pack(S));
+$('zip1').onclick=()=>save(`gridfinity_${slug(D().n)}.zip`,pack([D()]));$('zipA').onclick=()=>save('gridfinity_todos.zip',pack(S));
 $('test').onclick=()=>save('prueba_ajuste.zip',Geo.zip([['rejilla_1x2_saliente.stl',Geo.stl(Geo.plate(1,2,[0,0,0,0],[0,1,0,0]))],['rejilla_1x2_hueco.stl',Geo.stl(Geo.plate(1,2,[0,0,0,0],[-1,0,0,0]))],['caja_1x1_imprimir_2.stl',Geo.stl(Geo.bin({...C0,w:1,d:1,u:2}))]]));
 
 /* 3D: un solo lienzo que se mueve entre el cajón y el editor */

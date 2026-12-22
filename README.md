@@ -1,4 +1,4 @@
-# Gridfinity ALEX
+# Gridfinity César Sala
 
 **Úsalo aquí:** https://cesarsala92.github.io/gridfinity-cesarsala/
 
@@ -31,3 +31,5 @@ Todo funciona en el navegador. El diseño se guarda en ese dispositivo; para lle
 - `earcut.js`, `three.min.js`: librerías de terceros (ver `LICENCIAS-DE-TERCEROS.txt`)
 
 Proyecto personal, sin relación con IKEA. Gridfinity es un sistema creado por Zack Freedman.
+
+Creado por César Sala · [LinkedIn](https://www.linkedin.com/in/cesarsala)
