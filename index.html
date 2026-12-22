@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="es" class="lock"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gridfinity César Sala</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Diseña cajones Gridfinity para IKEA ALEX, con cajas apilables, bandejas de miniaturas e iconos grabados, y descarga los STL.">
+<meta name="description" content="Diseña a medida el orden de tu cajón con piezas Gridfinity, mira el precio al momento y pídelo impreso.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0f4c5c;--deep:#0a3743;--line:#2f7082;--ink:#fff;--soft:#c5dde3;--acc:#ff7a5c;--dark:#0b2a33}
@@ -19,12 +19,6 @@ button{cursor:pointer;font-weight:600}button:disabled{opacity:.35;cursor:default
 .warn{color:#ffd166;font-weight:600}.card{background:var(--deep);border-radius:14px;padding:14px;display:grid;gap:12px}.card button,.card input,.card select{background:var(--bg)}.card [aria-pressed=true]{background:#fff}.card .go{background:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<style>.lock body>*:not(#gate){display:none!important}#gate{display:none}.lock #gate{display:grid;gap:14px;align-content:center;min-height:90vh;max-width:380px;margin:auto;padding:16px}#gate input{width:100%;min-height:50px;font-size:18px}#gate button{min-height:50px}</style>
-<form id="gate"><h1>Gridfinity César Sala</h1><label for="code">Escribe el código de acceso</label><input id="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus><button class="go">Entrar</button><p id="gerr" class="warn" role="alert"></p><p><small>Creado por César Sala · <a style="color:#fff" href="https://www.linkedin.com/in/cesarsala" target="_blank" rel="noopener">LinkedIn</a></small></p></form>
-<script>{const K='gf-acceso',H='27a9089c565054eea14c777c9ffede4e3398b213c847540ced734bb0a3d9bfef',root=document.documentElement,open=()=>{root.classList.remove('lock')};
-let ok='';try{ok=localStorage.getItem(K)}catch(e){}if(ok===H)open();
-document.getElementById('gate').onsubmit=async e=>{e.preventDefault();const i=document.getElementById('code'),b=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('gridfinity|'+i.value.trim().toLowerCase()))),x=[...b].map(v=>v.toString(16).padStart(2,'0')).join('');
-if(x===H){try{localStorage.setItem(K,H)}catch(_){}i.value='';open()}else{document.getElementById('gerr').textContent='Ese código no es correcto.';i.select()}}}</script>
 <style>
 header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:10px 6px}header .row{flex:none;flex-wrap:nowrap}header button{width:44px;padding:0}
 #tabs{display:flex;gap:7px;overflow-x:auto;padding-block:4px 10px}#tabs button{flex:none}
@@ -32,7 +26,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--deep);border-top:1px solid va
 nav button{flex:1;max-width:240px;border-color:transparent;padding:0 6px}
 #toast{position:fixed;left:16px;right:16px;bottom:74px;margin:auto;max-width:460px;background:#fff;color:var(--dark);border-radius:10px;padding:11px 14px;font-weight:600;z-index:20;box-shadow:0 5px 18px #0006}
 </style>
-<header><div><h1>Gridfinity César Sala</h1><small id="saved"></small></div><div class="row"><button id="undo" aria-label="Deshacer">↶</button><button id="redo" aria-label="Rehacer">↷</button><button id="help" aria-label="Guía de uso">?</button></div></header>
+<header><div><h1>Gridfinity César Sala</h1><small id="saved">Se guarda en este navegador</small></div><div class="row"><button id="undo" aria-label="Deshacer">↶</button><button id="redo" aria-label="Rehacer">↷</button><button id="help" aria-label="Guía de uso">?</button></div></header>
 <div id="tabs" aria-label="Cajones"></div>
 <style>
 #lv{min-height:44px;margin-bottom:8px}#lv button{min-height:40px}
@@ -46,13 +40,30 @@ canvas{display:block;width:100%;border-radius:14px;touch-action:pan-y;cursor:gra
  <div id="bar"></div>
 </main>
 <main id="s0" hidden><div id="dim" style="display:grid;gap:14px"></div></main>
-<style>#parts{list-style:none;margin:0;padding:0}#parts li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}#parts b{display:block;line-height:1.25}.dot{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid #fff;margin-right:7px;vertical-align:-1px}#parts li.t{display:block;border:0;padding:16px 0 6px}#map{display:block;margin:10px auto}</style>
+<style>#parts{list-style:none;margin:0;padding:0}#parts li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}#parts b{display:block;line-height:1.25}.dot{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid #fff;margin-right:7px;vertical-align:-1px}#parts li.t{display:block;border:0;padding:16px 0 6px}
+.map{display:block;margin:10px auto}#np{display:block;font-size:14px;line-height:1.1}nav button{line-height:1.2}.eur{font-weight:600;white-space:nowrap}
+#tot{margin:0;display:grid;grid-template-columns:1fr auto;gap:5px 12px}#tot dt,#tot dd{margin:0}#tot .big{padding-top:6px}
+#of{margin-top:16px}#of label{font-size:14px;color:var(--soft)}#of input:not([type=checkbox]),#of textarea{display:block;width:100%;margin-top:3px}#of textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 13px;min-height:80px}
+#of .ck{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;color:var(--ink);font-size:16px}#of .ck input{width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--acc)}#of .go{min-height:52px}.hp{position:absolute;left:-9999px}</style>
 <main id="s2" hidden>
- <div class="card"><div><div class="big" id="sum"></div><p>Todo sale en posición de impresión y sin soportes.</p></div><div class="row"><button class="go" id="zip1">ZIP de este cajón</button><button id="zipA">ZIP de todos</button><button id="test">Prueba de ajuste</button></div><small>Imprime antes la prueba: dos rejillas pequeñas que se enganchan y dos cajas que se apilan.</small></div>
- <ul id="parts"></ul><p style="font-size:14px;margin-top:18px">Proyecto personal, sin relación con IKEA. Gridfinity es un sistema creado por Zack Freedman.</p></main>
+ <div id="done" class="card" role="status" hidden></div>
+ <div id="ord">
+  <div class="card"><div class="big" id="sum"></div><p id="prov" class="warn" hidden>Precios de prueba: todavía no son definitivos.</p><dl id="tot"></dl><p id="plz"></p><div class="row"><button id="test" aria-pressed="false">Añadir prueba de ajuste</button></div><small>La prueba son dos rejillas pequeñas y dos cajas, para comprobar el encaje.</small></div>
+  <form id="of" class="card" novalidate><div><h2>Tus datos</h2><p>No pagas ahora. César revisa tu pedido, te confirma el importe y el plazo, y pagas por Bizum.</p></div>
+   <div class="f"><label>Nombre y apellidos<input name="nombre" autocomplete="name" maxlength="80" required></label><label>Teléfono (el de Bizum)<input name="telefono" type="tel" autocomplete="tel" maxlength="20" required></label><label>Correo<input name="correo" type="email" autocomplete="email" maxlength="120" required></label></div>
+   <label>Dirección<input name="direccion" autocomplete="street-address" maxlength="160" required></label>
+   <div class="f"><label>Código postal<input name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></label><label>Localidad<input name="ciudad" autocomplete="address-level2" maxlength="80" required></label><label>Provincia<input name="provincia" autocomplete="address-level1" maxlength="60" required></label></div>
+   <label>Notas (opcional)<textarea name="notas" maxlength="600" placeholder="Por ejemplo, el punto InPost que te viene mejor"></textarea></label>
+   <label class="hp" aria-hidden="true">No rellenar<input name="web" tabindex="-1" autocomplete="off"></label>
+   <label class="ck"><input type="checkbox" name="medido"><span id="medt"></span></label>
+   <label class="ck"><input type="checkbox" name="acepto"><span>Entiendo que las piezas hechas a medida para mí no admiten desistimiento. Si alguna llega defectuosa, se repite o se devuelve el dinero.</span></label>
+   <p id="oerr" class="warn" role="alert"></p><button class="go" id="send">Enviar pedido</button><small>Usamos estos datos solo para preparar y enviar tu pedido.</small></form>
+  <ul id="parts"></ul>
+ </div>
+ <p style="font-size:14px;margin-top:18px">Proyecto personal, sin relación con IKEA. Gridfinity es un sistema creado por Zack Freedman.</p></main>
 <style>#foot{max-width:760px;margin:auto;padding:22px 16px 18px;font-size:14px;color:var(--soft);text-align:center}#foot a{color:#fff;font-weight:600;display:inline-block;padding:10px 4px}</style>
-<footer id="foot">Creado por César Sala · <a href="https://www.linkedin.com/in/cesarsala" target="_blank" rel="noopener">LinkedIn</a></footer>
-<nav aria-label="Pasos"><button data-go="0">Cajón</button><button data-go="1">Distribuir</button><button data-go="2">Imprimir</button></nav>
+<footer id="foot">Creado por César Sala · <a href="https://www.linkedin.com/in/cesarsala" target="_blank" rel="noopener">LinkedIn</a><div id="fab"></div></footer>
+<nav aria-label="Pasos"><button data-go="0">Cajón</button><button data-go="1">Distribuir</button><button data-go="2">Pedido<span id="np"></span></button></nav>
 <div id="toast" role="status" hidden></div>
 <style>
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:760px;max-height:94dvh;background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0;overflow:auto;overscroll-behavior:contain}#ed{scroll-padding:calc(min(27vh,250px) + 155px) 0 84px}dialog::backdrop{background:#021a21b3}
@@ -62,8 +73,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:760px;max-heig
 #lib h2{grid-column:1/-1;margin-top:6px}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
 .n label{display:block;font-size:14px;color:var(--soft)}.n>div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px}.n>div button{padding:0;font-size:20px}.n>div input{text-align:center;padding:0;border-radius:0;border-inline:0}.n>div button:first-child{border-radius:9px 0 0 9px}.n>div button:last-child{border-radius:0 9px 9px 0}.n input[type=text],.n select{width:100%}
-#sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}#sw button{padding:0;border:2px solid var(--line);color:var(--dark)}#sw [aria-pressed=true],#sw .on{outline:3px solid #fff;outline-offset:2px}
-#swo{position:relative;grid-column:span 2;display:grid;place-items:center;border-radius:9px;font-weight:600;min-height:44px;color:#fff;background:linear-gradient(90deg,#b3261e,#8a6100,#1d7a34,#1f5fbf,#7a2fa8);overflow:hidden}#swo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#swo:focus-within{outline:3px solid #fff}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px}.card .sw button{padding:0 4px;border:2px solid var(--line)}.card .sw [aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
 .n .ds{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:4px}.ds button{padding:0}
 #kind{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#kind button{padding:0 4px}
 </style>
@@ -72,80 +82,44 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:760px;max-heig
 </style>
 <dialog id="guide" aria-label="Guía de uso"><div class="top row sp"><h2>Cómo se usa</h2><button data-close>Cerrar</button></div><div class="in"><div id="gs"></div></div></dialog>
 <dialog id="add" aria-label="Añadir pieza"><div class="top row sp"><h2 id="addt">Añadir pieza</h2><button data-close>Cerrar</button></div><div class="in"><button class="go" id="fresh">Crear una caja a medida</button><div id="lib"></div></div></dialog>
-<dialog id="ed" aria-label="Editor de cajas"><div class="top"><div class="row sp" style="margin-bottom:8px"><h2>Editor de cajas</h2><button data-close>Cancelar</button></div><div id="ehost" style="height:min(27vh,250px)"></div><div id="esum" style="margin-top:8px"></div></div><div class="in" id="ef"></div><div class="foot"><button id="edl">STL</button><button id="etpl">A Mis cajas</button><button class="go" id="eok">Aplicar</button></div></dialog>
+<dialog id="ed" aria-label="Editor de cajas"><div class="top"><div class="row sp" style="margin-bottom:8px"><h2>Editor de cajas</h2><button data-close>Cancelar</button></div><div id="ehost" style="height:min(27vh,250px)"></div><div id="esum" style="margin-top:8px"></div></div><div class="in" id="ef"></div><div class="foot"><button id="etpl">A Mis cajas</button><button class="go" id="eok">Aplicar</button></div></dialog>
 
-<script src="earcut.js"></script><script src="geo.js"></script>
+<script src="earcut.js"></script><script src="geo.js"></script><script src="tarifas.js"></script><script src="piezas.js"></script>
 <script src="three.min.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i),G=42,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const uid=()=>Math.random().toString(36).slice(2,10),copy=o=>JSON.parse(JSON.stringify(o)),fmt=n=>String(Math.round(n*10)/10).replace('.',',');
-const COL={minis:'#ff7a5c',botes:'#ffd166',caja:'#7fd6ca',pilas:'#c3b1f5'};
-const PAL=[['Blanco','#f4f4f2'],['Gris','#9aa3a8'],['Negro','#2b2f33'],['Rojo','#d8362f'],['Naranja','#ff7a1a'],['Amarillo','#ffd23f'],['Verde','#3fa34d'],['Turquesa','#7fd6ca'],['Azul','#2f6fd6'],['Morado','#7d4fc4'],['Rosa','#f28bb4'],['Marrón','#8a5a3b']];
-const own=b=>/^#[0-9a-f]{6}$/i.test(b.c||''),col=b=>own(b)?b.c:COL[b.kind],dark=b=>{const n=parseInt(col(b).slice(1),16);return(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<95};
-const cname=b=>{const p=PAL.find(p=>p[1]===b.c);return p?p[0]:b.c};
-const W0={dia:25,gap:4,depth:3,obj:45,mag:0,magD:5,magH:2,lip:0,l:0},C0={kind:'caja',u:6,nx:1,ny:1,label:0,scoop:0,lip:1,lid:0,wall:1.2,obj:0,l:0};
-const Q0={kind:'pilas',w:1,d:1,u:6,ds:[25],gr:3.5,lip:0,lid:0,obj:0,l:0},DS=[25,28.5,30,32,40];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const{G,W0,C0,Q0,IK,uid,copy,fmt,euros,nx,ny,free,under,warns,mar,plates,medir,presupuesto,clean,colorRejilla,nombreColor}=Piezas,PAL=TIENDA.colores,col=Piezas.color;
+const dark=b=>{const n=parseInt(col(b).slice(1),16);return(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11<95};
+const DS=[25,28.5,30,32,40];
 const PRE=[
  {n:'Minis 25',...W0,kind:'minis',w:4,d:4},{n:'Minis 32',...W0,kind:'minis',w:4,d:4,dia:32},{n:'Minis 40',...W0,kind:'minis',w:4,d:4,dia:40},
  {n:'Gotero 17 ml',...W0,kind:'botes',w:4,d:4,gap:1.6,depth:22,obj:80},{n:'Bote Citadel',...W0,kind:'botes',w:4,d:4,dia:33,gap:1.6,depth:18,obj:45},
  {n:'Peanas sueltas',...C0,w:3,d:2,u:5,nx:3,label:1,scoop:1},{n:'Bits e imanes',...C0,w:3,d:3,u:4,nx:3,ny:3,scoop:1},{n:'Pinceles',...C0,w:2,d:5,u:4,nx:2},{n:'Caja lisa',...C0,w:2,d:2},
- {n:'Pila 25',...Q0},{n:'Pila 32',...Q0,ds:[32]},{n:'Pila 40',...Q0,ds:[40]},{n:'Pilas 25, 32 y 40',...Q0,w:3,ds:[25,32,40]}];
+ {n:'Pila 25',...Q0},{n:'Pila 32',...Q0,ds:[32]},{n:'Pila 40',...Q0,ds:[40]},{n:'Pilas 25, 32 y 40',...Q0,w:3,ds:[25,32,40]},
+ {n:'Bolígrafos',...C0,w:4,d:2,ny:2},{n:'Clips y notas',...C0,w:3,d:3,u:4,nx:3,ny:3,scoop:1},{n:'Cables',...C0,w:3,d:3},{n:'Libretas',...C0,w:4,d:6,u:4},{n:'Tijeras y regla',...C0,w:4,d:2},{n:'Cinta y grapas',...C0,w:3,d:2,nx:2}];
+/* modelos en el orden en que se enseñan */
+const GRUPOS=[['Escritorio',[13,17,14,15,16,18,8]],['Pequeñas piezas y aficiones',[5,6,7,0,1,2,3,4,9,10,11,12]]];
 const DR=[['ALEX 5 cajones, bajo',296,522,86],['ALEX 5 cajones, alto',296,522,132],['ALEX 9 cajones (mide el alto)',296,423,86],['ALEX con ruedas, bajo',600,423,66]];
 const mk=(p,x,y,o)=>({...copy(p),id:uid(),x,y,...o}),P=(i,x,y,o)=>mk(PRE[i],x,y,o);
-const sample=()=>[
- {id:uid(),n:'Minis',W:296,D:522,H:86,bed:256,gap:2,ord:0,bins:[P(0,0,0),P(1,0,4),P(2,4,0,{w:3}),P(5,4,4,{d:3}),P(6,4,7),P(7,0,8,{d:4}),P(8,2,8,{d:2,u:5}),P(8,2,10,{d:2,u:5}),P(8,2,8,{d:4,u:4,l:1,n:'Caja apilada',nx:2})]},
- {id:uid(),n:'Pinturas',W:296,D:522,H:132,bed:256,gap:2,ord:1,bins:[P(3,0,0),P(3,0,4),P(4,4,0,{w:3}),P(4,4,4,{w:3})]}];
-const up=d=>{if(d.gap==null)d.gap=2;if(d.link==null)d.link=1;delete d.fill;d.bins.forEach(b=>{b.l=b.l||0;if(b.kind==='caja'&&!b.wall){b.wall=1.2;b.lip=1;b.lid=0}});return d};
-let S=null,T=[],cur=0,sel=null,step=1,lev=0,v3d=false,hist=[],fut=[],touched=false,demo=false,cell=null,E=null;
-const LS='gf-alex-v1';
-try{const j=JSON.parse(localStorage.getItem(LS));if(Array.isArray(j)&&j.length)S=j;else if(j&&j.S&&j.S.length){S=j.S;T=j.T||[]}}catch(e){}
+const sample=()=>{const[n,,b,w,k]=['#ff7a1a','#3fa34d','#8a5a3b','#f4f4f2','#2b2f33'];return[
+ {id:uid(),n:'Escritorio',W:296,D:522,H:86,bed:TIENDA.cama,gap:2,link:1,rej:1,ord:0,bins:[P(13,0,0,{c:n}),P(17,0,2,{c:w}),P(14,4,0,{c:w}),P(15,4,3,{c:k}),P(16,0,4,{c:w}),P(18,4,6,{c:n})]}]};
+const up=d=>{d.bed=TIENDA.cama;if(d.rej==null)d.rej=1;return d};
+let S=null,T=[],cur=0,sel=null,step=1,lev=0,v3d=false,hist=[],fut=[],demo=false,cell=null,E=null;
+const LS='gf-tienda-v1';
+let prueba=0;
+try{const j=clean(JSON.parse(localStorage.getItem(LS)));if(j){S=j.S;T=j.T;prueba=j.prueba}}catch(e){}
 if(!S){S=sample();demo=true}
-const hot=window.claude&&window.claude.hot,hd=hot&&hot.data;if(hd&&hd.S&&hd.S.length){({S,cur,demo,touched}=hd);T=hd.T||[];step=hd.step==null?1:hd.step;E=hd.E||null}
-S.forEach(up);
-if(hot&&hot.snapshot)hot.snapshot(()=>({S,T,cur,demo,touched,step,E}));
+S.forEach(up);$('fab').textContent=TIENDA.fabricante;
+const kit=()=>({id:uid(),n:'Kit 4×4',W:170,D:170,H:86,bed:TIENDA.cama,gap:2,link:1,rej:1,ord:Date.now(),bins:[P(8,0,0,{c:'#f4f4f2'}),P(8,2,0,{c:'#ff7a1a'}),...Array.from({length:8},(_,i)=>P(8,i%4,2+(i>>2),{w:1,d:1,n:'Caja pequeña',c:'#f4f4f2'}))]});
 const D=()=>S[cur],B=()=>D().bins.find(b=>b.id===sel);
-const nx=d=>Math.max(1,Math.floor((d.W-.6)/G)),ny=d=>Math.max(1,Math.floor((d.D-.6)/G));
-const free=(d,x,y,w,h,l,not)=>x>=0&&y>=0&&w>0&&h>0&&x+w<=nx(d)&&y+h<=ny(d)&&!d.bins.some(b=>b.l===l&&b.id!==not&&x<b.x+b.w&&b.x<x+w&&y<b.y+b.d&&b.y<y+h);
 let tt;const say=t=>{const e=$('toast');e.textContent=t;e.hidden=false;const o=document.querySelector('dialog[open]');(o||document.body).append(e);clearTimeout(tt);tt=setTimeout(()=>{e.hidden=true},3600)};
 
-/* apilado: altura de apoyo y avisos */
-function under(d,b){if(!b.l)return{z:0,w:[]};
- const s=d.bins.filter(p=>p.l===b.l-1&&p.x<b.x+b.w&&b.x<p.x+p.w&&p.y<b.y+b.d&&b.y<p.y+p.d),w=[];
- const area=s.reduce((a,p)=>a+(Math.min(p.x+p.w,b.x+b.w)-Math.max(p.x,b.x))*(Math.min(p.y+p.d,b.y+b.d)-Math.max(p.y,b.y)),0);
- const hs=s.map(p=>under(d,p).z+Geo.height(p)+(p.lid?7:0)),z=Math.max(0,...hs);
- if(area<b.w*b.d)w.push('Le falta apoyo debajo: queda en parte al aire.');
- else if(Math.max(...hs)-Math.min(...hs)>.1)w.push('Las cajas de debajo tienen alturas distintas.');
- if(s.some(p=>!p.lip))w.push(`Debajo hay una pieza no apilable (${s.find(p=>!p.lip).n}).`);
- else if(s.some(p=>!p.lid&&!(b.x<=p.x&&b.x+b.w>=p.x+p.w)&&!(b.y<=p.y&&b.y+b.d>=p.y+p.d)))w.push('Es más pequeña que la de debajo: activa la tapa-rejilla en esa caja.');
- return{z,w}}
-const topOf=(d,b)=>{const t=Geo.total(b);return under(d,b).z+(Geo.isWell(b)?Math.max(t,Geo.height(b)-b.depth+b.obj):t)};
-function warns(b,d){const w=under(d,b).w.slice(),m=Math.max(b.w,b.d)*G,t=topOf(d,b);
- if(m>d.bed)w.push(`Mide ${m} mm y no cabe en la cama de ${d.bed} mm.`);
- if(t>d.H-1)w.push(`Llega a ${fmt(t)} mm y el cajón tiene ${fmt(d.H)} mm de alto.`);
- if(Geo.isWell(b)&&!Geo.wells(b).length)w.push('El hueco no cabe en este tamaño.');
- if(!Geo.isWell(b)&&Geo.cells(b).some(c=>c[2]-c[0]<6||c[3]-c[1]<6))w.push('Las divisiones quedan demasiado estrechas.');return w}
-
 /* guardado */
-let db=null,me=null,saved={},ready=false,busy=false;const LIB='biblioteca';
-const docs=()=>[...S,...(T.length||saved[LIB]?[{id:LIB,tpl:T}]:[])];
-function persist(){try{localStorage.setItem(LS,JSON.stringify({S,T}))}catch(e){}flush()}
-async function flush(){if(!db||!ready||busy||!touched)return;busy=true;let ok=true;$('saved').textContent='Guardando…';
- try{for(;;){const A=docs(),d=A.find(d=>saved[d.id]!==JSON.stringify(d)),gone=Object.keys(saved).find(k=>!A.some(d=>d.id===k));
-  if(d){const j=JSON.stringify(d);await db.doc('data/users/'+me+'/'+d.id).set(JSON.parse(j));saved[d.id]=j}
-  else if(gone){await db.doc('data/users/'+me+'/'+gone).delete();delete saved[gone]}else break}}catch(e){ok=false}
- busy=false;$('saved').textContent=ok?'Guardado en tu cuenta':'Sin conexión, guardado aquí';if(!ok)setTimeout(flush,15000)}
-addEventListener('online',()=>flush());
-(async()=>{try{const c=window.claude;if(!c||!c.use)return;const u=await c.use('user'),x=await c.use('db');if(!u||!x)return;me=await u.id();if(!me)return;
- const load=async()=>{const s=await x.collection('data/users/'+me).get();if(s.metadata&&s.metadata.fromCache&&!s.docs.length)throw 0;
-  const A=s.docs.map(q=>copy(q.data())).filter(d=>d&&d.id),L=A.find(d=>d.id===LIB),R=A.filter(d=>Array.isArray(d.bins)).sort((a,b)=>a.ord-b.ord);A.forEach(d=>saved[d.id]=JSON.stringify(d));R.forEach(up);
-  if(L&&Array.isArray(L.tpl)){const l=L.tpl;T=touched?[...T,...l.filter(q=>!T.some(t=>t.id===q.id))]:l}
-  if(R.length){if(!touched){S=R;cur=0;sel=null;lev=0;demo=false;hist=[];fut=[]}else S=S.concat(R.filter(d=>!S.some(q=>q.id===d.id)))}else if(!demo)touched=true;
-  db=x;ready=true;all();flush()};
- const go=()=>load().catch(()=>setTimeout(go,8000));go()}catch(e){}})();
+function persist(){try{localStorage.setItem(LS,JSON.stringify({S,T,prueba}))}catch(e){$('saved').textContent='Este navegador no deja guardar'}}
 const snap=()=>JSON.stringify({S,T});
-function act(fn){const a=snap();fn();if(a!==snap()){hist.push(a);if(hist.length>60)hist.shift();fut=[];touched=true;demo=false;persist()}all()}
-function back(f,t){if(!f.length)return;t.push(snap());({S,T}=JSON.parse(f.pop()));cur=Math.min(cur,S.length-1);if(!B())sel=null;touched=true;persist();all()}
+function act(fn){const a=snap();fn();if(a!==snap()){hist.push(a);if(hist.length>60)hist.shift();fut=[];demo=false;persist()}all()}
+function back(f,t){if(!f.length)return;t.push(snap());({S,T}=JSON.parse(f.pop()));cur=Math.min(cur,S.length-1);if(!B())sel=null;persist();all()}
 $('undo').onclick=()=>back(hist,fut);$('redo').onclick=()=>back(fut,hist);
 
 /* planta */
@@ -207,11 +181,11 @@ function levels(){const d=D(),m=Math.max(lev,...d.bins.map(b=>b.l+(b.lip?1:0)),0
  $('lv').innerHTML=`<div class="row">${v3d?'<b>Cajón completo</b>':Array.from({length:m+1},(_,i)=>`<button data-l="${i}" aria-pressed="${i===lev}">${i?'Nivel '+(i+1):'Base'}</button>`).join('')}</div><button id="b3" aria-pressed="${v3d}">3D</button>`;
  $('lv').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lev=+b.dataset.l;sel=null;all()});$('b3').onclick=()=>{v3d=!v3d;all()}}
 
-const colors=b=>`<div class="card"><div class="row sp"><h2>Color</h2><small>${own(b)?esc(cname(b)):'Automático'}</small></div><div id="sw"><button data-c="" aria-pressed="${!own(b)}" aria-label="Automático" style="background:${COL[b.kind]}">A</button>${PAL.map(p=>`<button data-c="${p[1]}" aria-pressed="${b.c===p[1]}" aria-label="${p[0]}" style="background:${p[1]}"></button>`).join('')}<label id="swo" class="${own(b)&&!PAL.some(p=>p[1]===b.c)?'on':''}">Otro<input type="color" id="f-c" aria-label="Otro color" value="${col(b)}"></label></div></div>`;
+const swatches=(c,k)=>`<div class="sw">${PAL.map(p=>`<button data-${k}="${p[1]}" aria-pressed="${c===p[1]}" style="background:${p[1]};color:${p[0]==='Negro'||p[0]==='Marrón'?'#fff':'#0b2a33'}">${p[0]}</button>`).join('')}</div>`;
+const colors=b=>`<div class="card"><h2>Color</h2>${swatches(col(b),'c')}</div>`;
 /* iconos: el PNG se reduce a una cuadrícula de luminosidad que se guarda con la caja */
 const ipath=(ic,k,cx,cy)=>ic.L.map(l=>'M'+l.p.map(p=>`${(cx+p[0]*k).toFixed(2)} ${(cy-p[1]*k).toFixed(2)}`).join('L')+'Z').join('');
 const ithumb=(b,s=56)=>{const i=Geo.icon(b);return i?`<svg width="${s}" height="${s}" viewBox="0 0 100 100" aria-hidden="true"><path d="${ipath(i,92/Math.max(i.w,i.h),50,50)}" fill="currentColor" fill-rule="evenodd"/></svg>`:'<span>vacío</span>'};
-const IK=['ic','is','it','im','iv','ir','ia','ih','il'];
 const recents=()=>{const m=new Map();[...S.flatMap(d=>d.bins),...T].forEach(b=>{if(b.ic)m.set(b.ic.g+b.it+b.im+b.iv,b)});return[...m.values()].slice(-8)};
 async function readIcon(file){
  const url=URL.createObjectURL(file),im=new Image();try{im.src=url;await im.decode()}finally{setTimeout(()=>URL.revokeObjectURL(url),1e3)}
@@ -234,10 +208,10 @@ const icard=b=>{const R=recents(),many=b.nx*b.ny>1;return`<div class="card"><h2>
 /* biblioteca */
 function openAdd(c){cell=c;$('addt').textContent=lev?`Añadir en el nivel ${lev+1}`:'Añadir pieza';
  const it=(p,i,k)=>`<div><button class="it" data-${k}="${i}">${thumb(p)}<span>${esc(p.n)}</span><small>${p.w}×${p.d} · ${count(p)}</small></button>${k==='t'?`<button class="x" data-x="${i}" aria-label="Quitar ${esc(p.n)}">✕</button>`:''}</div>`;
- $('lib').innerHTML=(T.length?'<h2>Mis cajas</h2>'+T.map((p,i)=>it(p,i,'t')).join(''):'')+'<h2>Modelos</h2>'+PRE.map((p,i)=>it(p,i,'p')).join('');
+ $('lib').innerHTML=(T.length?'<h2>Mis cajas</h2>'+T.map((p,i)=>it(p,i,'t')).join(''):'')+GRUPOS.map(g=>`<h2>${g[0]}</h2>`+g[1].map(i=>it(PRE[i],i,'p')).join('')).join('');
  $('lib').querySelectorAll('.it').forEach(b=>b.onclick=()=>{const p=b.dataset.t!=null?T[b.dataset.t]:PRE[b.dataset.p];if(drop(p))$('add').close()});
  $('lib').querySelectorAll('.x').forEach(b=>b.onclick=()=>{act(()=>T.splice(+b.dataset.x,1));openAdd(c)});if(!$('add').open)$('add').showModal()}
-$('fresh').onclick=()=>{$('add').close();openEd({...copy(PRE[8]),n:'Caja a medida',id:uid(),l:lev},1)};
+$('fresh').onclick=()=>{$('add').close();openEd({...copy(PRE[8]),n:'Caja a medida',id:uid(),l:lev,c:TIENDA.colorCaja},1)};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
 /* guía: dibujos hechos con las mismas piezas del generador */
@@ -255,12 +229,12 @@ function guide(){
   g(24,34,cells(5,5,26)+sh(0,0,0,26,{w:3,d:3})+dot(108,102))+arrow(166,136,196,112)+`<rect x="204" y="28" width="118" height="144" rx="10" fill="#0a3743"/>`+btn(212,37,102,'A medida',1)+g(222,78,sh(1,0,0,17,{w:2,d:2}))+g(272,78,sh(3,0,0,17,{w:2,d:2}))+g(222,125,sh(6,0,0,17,{w:2,d:2}))+g(272,125,sh(10,0,0,34,{}))],
  ['Muévela y cambia su tamaño','Arrastra la pieza para moverla. Con el punto de la esquina la haces más grande o más pequeña. Un signo <b>!</b> avisa de que algo no cabe.',
   g(24,40,cells(5,4,28)+`<g opacity=".35">${sh(8,0,0,28,{})}</g>`+sh(8,2,0,28,{},1)+arrow(40,28,78,28))+g(196,40,cells(4,4,28)+sh(6,0,0,28,{w:3,d:3,nx:3,ny:3},1)+`<circle cx="78" cy="78" r="9" fill="#0b2a33" stroke="#fff" stroke-width="2"/>`+arrow(84,84,108,108))],
- ['Personalízala','Toca la pieza y pulsa <b>Editar</b>. Cambias tamaño, alto, divisiones y color, y puedes subir un PNG para grabarlo en el suelo. Hay cuatro tipos.',
-  [[5,'Caja',{w:2,d:2,nx:2}],[0,'Minis',{w:2,d:2}],[3,'Botes',{w:2,d:2}],[10,'Pilas',{w:2,d:2,ds:[32,40]}]].map((q,i)=>g(17+i*80,28,sh(q[0],0,0,33,q[2])+t(33,86,q[1]))).join('')+PAL.slice(2,9).map((p,i)=>`<circle cx="${40+i*24}" cy="158" r="9" fill="${p[1]}" stroke="#fff"/>`).join('')+`<rect x="226" y="134" width="96" height="48" rx="8" fill="#fff"/>${t(252,163,'PNG','d')}<path d="M280 158h12M288 153l5 5-5 5" stroke="#0b2a33" stroke-width="2" fill="none"/><path d="M301 163v-9h3v-3h9v3h3v9h-4v-4h-7v4z" fill="#0b2a33"/>`],
+ ['Personalízala','Toca la pieza y pulsa <b>Editar</b>. Cambias tamaño, alto, divisiones y color, y ves el precio de la pieza al momento. Hay cuatro tipos.',
+  [[5,'Caja',{w:2,d:2,nx:2}],[0,'Minis',{w:2,d:2}],[3,'Botes',{w:2,d:2}],[10,'Pilas',{w:2,d:2,ds:[32,40]}]].map((q,i)=>g(17+i*80,28,sh(q[0],0,0,33,q[2])+t(33,86,q[1]))).join('')+PAL.map((p,i)=>`<circle cx="${98+i*36}" cy="158" r="12" fill="${p[1]}" stroke="#fff"/>`).join('')],
  ['Apila','Con <b>Encima</b> pasas al nivel siguiente. El borde sujeta cajas que cubran un lado entero. Para poner cajas más pequeñas, activa <b>Tapa-rejilla</b> en la de abajo.',
   side(30,108,110,60,'#7fd6ca','Base')+side(30,58,110,48,'#ffd166','Nivel 2')+arrow(85,18,85,46)+t(85,190,'mismo tamaño')+side(200,108,110,60,'#7fd6ca','Base')+`<path d="M200 105v-13h6l3 5h40l3-5h6l3 5h40l3-5h6v13z" fill="#fff"/>${t(330,103,'')}`+side(203,46,50,48,'#ffd166','',1)+side(258,46,50,48,'#ff7a5c','',1)+t(255,190,'con tapa-rejilla')],
- ['Prueba e imprime','En <b>Imprimir</b>, descarga primero la <b>Prueba de ajuste</b>. Si encaja bien, baja el ZIP del cajón y une las rejillas según las letras del plano: cada una baja sobre los triángulos de la anterior.',
-  btn(18,42,132,'Prueba de ajuste',1)+arrow(84,80,84,104)+btn(18,114,132,'ZIP de este cajón')+g(196,30,[['A',0,0],['D',1,0],['B',0,1],['E',1,1],['C',0,2],['F',1,2]].map(q=>`<rect x="${q[1]*58}" y="${q[2]*48}" width="${q[1]?48:55}" height="45" fill="#7fd6ca"/>${q[2]?'':`<rect x="${q[1]*58}" width="${q[1]?48:55}" height="9" fill="#0b2a33"/>`}<text x="${q[1]*58+(q[1]?24:27)}" y="${q[2]*48+32}" text-anchor="middle" class="d">${q[0]}</text>`).join('')+[18,37].flatMap(a=>[0,1].map(b=>`<path fill="#e4512f" d="M${a-2+b*58} ${44+48*0}l-3 8h10l-3-8zM${a-2+b*58} 92l-3 8h10l-3-8z"/>`)).join('')+[15,30].flatMap(a=>[0,1,2].map(b=>`<path fill="#e4512f" d="M54 ${a-2+b*48}l8-3v10l-8-3z"/>`)).join('')+t(53,162,'frente del cajón'))]];
+ ['Haz tu pedido','En <b>Pedido</b> ves el precio y dejas tus datos, sin pagar todavía. Cuando recibas las piezas, une las rejillas según las letras del plano: cada una baja sobre los triángulos de la anterior.',
+  btn(18,42,132,'Enviar pedido',1)+arrow(84,80,84,104)+btn(18,114,132,'Monta tu cajón')+g(196,30,[['A',0,0],['D',1,0],['B',0,1],['E',1,1],['C',0,2],['F',1,2]].map(q=>`<rect x="${q[1]*58}" y="${q[2]*48}" width="${q[1]?48:55}" height="45" fill="#7fd6ca"/>${q[2]?'':`<rect x="${q[1]*58}" width="${q[1]?48:55}" height="9" fill="#0b2a33"/>`}<text x="${q[1]*58+(q[1]?24:27)}" y="${q[2]*48+32}" text-anchor="middle" class="d">${q[0]}</text>`).join('')+[18,37].flatMap(a=>[0,1].map(b=>`<path fill="#e4512f" d="M${a-2+b*58} ${44+48*0}l-3 8h10l-3-8zM${a-2+b*58} 92l-3 8h10l-3-8z"/>`)).join('')+[15,30].flatMap(a=>[0,1,2].map(b=>`<path fill="#e4512f" d="M54 ${a-2+b*48}l8-3v10l-8-3z"/>`)).join('')+t(53,162,'frente del cajón'))]];
  $('gs').innerHTML=G6.map((q,i)=>`<article><svg viewBox="0 0 340 204" role="img" aria-label="${q[0]}">${q[2]}</svg><div><h3>${i+1}. ${q[0]}</h3><p>${q[1]}</p></div></article>`).join('');$('guide').showModal();$('guide').scrollTop=0}
 $('help').onclick=guide;
 /* editor */
@@ -272,11 +246,12 @@ function bind(el,get,set){const cl=(i,v)=>Math.round(Math.min(+i.dataset.max,Mat
  el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>set(b.dataset.t,get(b.dataset.t)?0:1))}
 function openEd(b,isNew){E={b:copy(b),isNew:!!isNew};form();$('ed').showModal();$('ed').scrollTop=0;solid()}
 $('ed').onclose=()=>{E=null;solid()};
+const precioPieza=b=>{const m=medir({k:'e'+JSON.stringify({...b,id:0,x:0,y:0,l:0,c:0,n:0}),m:()=>Geo.bin(b)}),t=b.lid?medir({k:`t${b.w}x${b.d}`,m:()=>Geo.lid(b)}):null;return euros(m.precio+(t?t.precio:0))+(t?' con tapa':'')};
 function form(){const b=E.b,d=D(),w=Geo.isWell(b),el=$('ef');let inner='';
  if(!w&&Geo.cells(b)[0]){const c=Geo.cells(b)[0];inner=`Cada hueco: ${fmt(c[2]-c[0])} × ${fmt(c[3]-c[1])} mm, ${fmt(Geo.height(b)-Geo.floorZ(b))} mm de fondo`}
  if(b.kind==='pilas')inner=`${b.w*b.d} ${b.w*b.d>1?'pilas':'pila'} de ${Geo.perPile(b)} peanas`;
  const probe=E.isNew&&!free(d,b.x||0,b.y||0,b.w,b.d,b.l)?place({...b,x:0,y:0},cell)||b:b;
- $('esum').innerHTML=`<div class="big">${count(b)} · ${size(b)}</div>${inner?`<small>${inner}</small>`:''}${wl(warns({x:0,y:0,...probe},d))}`;
+ $('esum').innerHTML=`<div class="big">${count(b)} · ${size(b)}</div>${inner?`<small>${inner}</small>`:''}<p class="eur">${precioPieza(b)}</p>${wl(warns({x:0,y:0,...probe},d))}`;
  $('eok').textContent=E.isNew?'Colocar':'Aplicar';
  el.innerHTML=`<div id="kind">${[['caja','Caja'],['minis','Minis'],['botes','Botes'],['pilas','Pilas']].map(k=>`<button data-kind="${k[0]}" aria-pressed="${b.kind===k[0]}">${k[1]}</button>`).join('')}</div>
  <div class="n"><label for="f-n">Nombre</label><input type="text" id="f-n" maxlength="40" value="${esc(b.n)}"></div>
@@ -284,77 +259,67 @@ function form(){const b=E.b,d=D(),w=Geo.isWell(b),el=$('ef');let inner='';
  ${w?`<div class="card"><h2>Huecos</h2><div class="f">${num('dia',b.kind==='botes'?'Ø del bote (mm)':'Ø de la peana (mm)',b.dia,8,120,.5)}${num('gap','Separación (mm)',b.gap,1.4,40,.4)}${num('obj',b.kind==='botes'?'Alto del bote (mm)':'Alto de la mini (mm)',b.obj,0,200,1,'Para avisarte si no cabe')}${b.mag?num('magD','Ø del imán (mm)',b.magD,2,20,.5)+num('magH','Grosor del imán (mm)',b.magH,1,6,.5):''}</div><div class="row">${tog('mag','Imán bajo la peana',b.mag)}</div></div>`
  :b.kind==='pilas'?`<div class="card"><h2>Peanas apiladas</h2>${Array.from({length:Math.max(b.w,b.d)},(_,i)=>{const v=b.ds[i]||b.ds[b.ds.length-1];return`<div class="n"><label>${Math.max(b.w,b.d)>1?`Pila ${i+1}: `:''}Ø en mm</label><span class="ds">${DS.map(q=>`<button data-q="${i},${q}" aria-pressed="${q===v}">${fmt(q)}</button>`).join('')}</span></div>`}).join('')}<div class="f">${num('gr','Grosor de cada peana (mm)',b.gr,1,12,.1,'Para calcular cuántas caben')}</div><small>Una pila por cuadrado${Math.max(b.w,b.d)>1?(b.d>b.w?', contando desde el fondo':', contando desde la izquierda'):''}. Los lados van abiertos para sacarlas con los dedos.</small></div>`
  :`<div class="card"><h2>Interior</h2><div class="f">${num('nx','Columnas',b.nx,1,12,1)}${num('ny','Filas',b.ny,1,12,1)}${num('wall','Grosor de pared (mm)',b.wall,1.2,3,.4)}</div><div class="row">${tog('label','Pestaña para etiqueta',b.label)}${tog('scoop','Rampa frontal',b.scoop)}</div></div>
- ${icard(b)}
+ ${TIENDA.iconos?icard(b):''}
  <div class="card"><h2>Parte de arriba</h2><div class="row">${tog('lip','Borde apilable',b.lip)}${tog('lid','Tapa-rejilla',b.lid)}</div><small>El borde sujeta otra caja que cubra al menos un lado entero. La tapa-rejilla es una pieza aparte: cierra la caja y encima puedes poner cajas de cualquier tamaño. Suma 7 mm.</small></div>`}
  ${colors(b)}`;
  bind(el,k=>k==='mm'?b.u*7:b[k],(k,v)=>{if(k==='mm')b.u=Math.ceil(v/7-1e-6);else b[k]=['w','d','nx','ny','ih','it'].includes(k)?Math.round(v):v;if(k==='lid'&&v)b.lip=1;if(k==='lip'&&!v)b.lid=0;form();solid()});
  el.querySelectorAll('[data-q]').forEach(q=>q.onclick=()=>{const[i,v]=q.dataset.q.split(',').map(Number),n=Math.max(b.w,b.d);b.ds=Array.from({length:n},(_,k)=>k===i?v:b.ds[k]||b.ds[b.ds.length-1]);form();solid();const e=el.querySelector(`[data-q="${q.dataset.q}"]`);e&&e.focus({preventScroll:true})});
- if(b.kind==='caja'){const put=o=>{pit=1.15;Object.assign(b,{is:36,ir:0,ia:0,ih:1,il:0},o);form();solid()};
+ if(b.kind==='caja'&&TIENDA.iconos){const put=o=>{pit=1.15;Object.assign(b,{is:36,ir:0,ia:0,ih:1,il:0},o);form();solid()};
   $('f-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=await readIcon(f);if(E&&E.b===b)put({...(b.ic?{is:b.is,ir:b.ir,ia:b.ia,ih:b.ih,il:b.il}:{}),...o})}catch(_){say('No he podido leer esa imagen. Prueba con otro PNG.')}};
   if(b.ic)$('irm').onclick=()=>{IK.forEach(k=>delete b[k]);form();solid()};const R=recents();el.querySelectorAll('[data-r]').forEach(q=>q.onclick=()=>{const{ic,it,im,iv}=R[q.dataset.r];put({ic:copy(ic),it,im,iv})})}
- const tint=c=>{if(c)b.c=c;else delete b.c;form();solid()};el.querySelectorAll('[data-c]').forEach(q=>q.onclick=()=>{tint(q.dataset.c);const n=el.querySelector(`[data-c="${q.dataset.c}"]`);n&&n.focus({preventScroll:true})});$('f-c').onchange=e=>tint(e.target.value.toLowerCase());
+ const tint=c=>{b.c=c;form();solid()};el.querySelectorAll('[data-c]').forEach(q=>q.onclick=()=>{tint(q.dataset.c);const n=el.querySelector(`[data-c="${q.dataset.c}"]`);n&&n.focus({preventScroll:true})});
  $('f-n').onchange=e=>{b.n=e.target.value.trim()||'Caja'};
  el.querySelectorAll('[data-kind]').forEach(q=>q.onclick=()=>{const k=q.dataset.kind;if(k===b.kind)return;const p=k==='caja'?PRE[8]:k==='minis'?PRE[0]:k==='pilas'?PRE[9]:PRE[3],{id,x,y,w,d,l,n,c}=b,o=PRE.some(p=>p.n===n);E.b={...copy(p),id,x,y,w:k==='pilas'?1:w,d:k==='pilas'?1:d,l,n:o?p.n:n,...(c?{c}:{})};form();solid()})}
 $('eok').onclick=()=>{const b=E.b,d=D();if(E.isNew){if(drop(b))$('ed').close();return}
  let q=b;if(!free(d,b.x,b.y,b.w,b.d,b.l,b.id)){q=place(b,[b.x,b.y]);if(!q)return say('Con ese tamaño no cabe en el cajón. Hazla más pequeña o quita otra pieza.');setTimeout(()=>say('La he movido a un hueco donde cabe.'),50)}
  act(()=>{d.bins=d.bins.map(o=>o.id===q.id?q:o)});$('ed').close()};
 $('etpl').onclick=()=>{const{x,y,l,...t}=copy(E.b);act(()=>{T=[...T.filter(q=>q.n!==t.n),{...t,l:0,id:uid()}]});say(`«${t.n}» está en Mis cajas.`)};
-$('edl').onclick=()=>{const b=E.b;b.lid?save(name(b)+'.zip',Geo.zip([[name(b)+'.stl',Geo.stl(Geo.bin(b))],[`tapa_${b.w}x${b.d}.stl`,Geo.stl(Geo.lid(b))]])):save(name(b)+'.stl',Geo.stl(Geo.bin(b)))};
 
 /* cajón */
-const mar=d=>{const X=Math.max(0,d.W-d.gap-nx(d)*G),Y=Math.max(0,d.D-d.gap-ny(d)*G);return{x:X,y:Y}};
 function dims(){const d=D(),p=DR.findIndex(q=>q[1]===d.W&&q[2]===d.D&&q[3]===d.H),m=mar(d),gx=d.W-nx(d)*G-m.x,gy=d.D-ny(d)*G-m.y;
  $('dim').innerHTML=`<div class="card"><div class="f"><div class="n"><label for="f-dn">Nombre del cajón</label><input type="text" id="f-dn" maxlength="30" value="${esc(d.n)}"></div><div class="n"><label for="f-pre">Modelo</label><select id="f-pre">${DR.map((q,i)=>`<option value="${i}" ${i===p?'selected':''}>${q[0]}</option>`).join('')}<option value="-1" ${p<0?'selected':''}>A medida</option></select></div></div>
  <div class="f">${num('W','Ancho interior (mm)',d.W,43,1200,1)}${num('D','Fondo interior (mm)',d.D,43,1200,1)}${num('H','Alto útil (mm)',d.H,20,400,1)}</div><small>Medidas orientativas, publicadas por la comunidad. Mide tu cajón en el punto más estrecho.</small></div>
  <div class="card"><h2>Rejilla de ${nx(d)} × ${ny(d)} celdas</h2><p>Ocupa ${fmt(nx(d)*G+m.x)} × ${fmt(ny(d)*G+m.y)} mm. ${m.y?`Lleva ${fmt(m.y)} mm macizos al fondo${m.x?` y ${fmt(m.x/2)} mm a cada lado`:''}, unidos a la propia rejilla.`:m.x?`Lleva ${fmt(m.x/2)} mm macizos a cada lado.`:'No necesita relleno.'}</p>
- ${gx<d.gap-.05||gy<d.gap-.05?`<p class="warn">Aquí la holgura real es de ${fmt(Math.min(gx,gy))} mm: con ${fmt(d.gap)} mm perderías una fila de celdas.</p>`:''}<div class="f">${num('gap','Holgura total (mm)',d.gap,0,10,.5,'Repartida entre los dos lados')}${num('bed','Cama de la impresora (mm)',d.bed,90,500,1)}</div><div class="row">${tog('link','Enganches entre rejillas',d.link)}</div><small>Triángulos en cola de milano que unen cada rejilla con la de al lado.</small></div>
- <div class="row"><button id="ddup">Duplicar cajón</button><button id="dclr">Vaciar cajón</button><button id="ddel" ${S.length<2?'disabled':''}>Borrar cajón</button></div>
+ ${gx<d.gap-.05||gy<d.gap-.05?`<p class="warn">Aquí la holgura real es de ${fmt(Math.min(gx,gy))} mm: con ${fmt(d.gap)} mm perderías una fila de celdas.</p>`:''}<div class="f">${num('gap','Holgura total (mm)',d.gap,0,10,.5,'Repartida entre los dos lados')}</div><div class="row">${tog('rej','Incluir rejilla',d.rej)}${tog('link','Enganches entre rejillas',d.link)}</div>${d.rej?swatches(colorRejilla(d),'cr'):''}<small>La rejilla sujeta las cajas al fondo del cajón. Los enganches son triángulos que unen cada trozo con el de al lado.</small></div>
+ <div class="row"><button id="dkit">Añadir kit 4×4 de escritorio</button><button id="ddup">Duplicar cajón</button><button id="dclr">Vaciar cajón</button><button id="ddel" ${S.length<2?'disabled':''}>Borrar cajón</button></div>
  <div class="card"><h2>Copia del diseño</h2><small>Guarda todos los cajones y Mis cajas en un archivo, para pasarlos a otro dispositivo o compartirlos.</small><div class="row"><button id="jout">Guardar archivo</button><label class="up">Abrir archivo<input type="file" id="f-json" accept=".json,application/json"></label></div></div>`;
- $('jout').onclick=()=>save('diseno_gridfinity.json',JSON.stringify({S,T}));
+ $('jout').onclick=()=>save('diseno_gridfinity.json',JSON.stringify({S,T,prueba}));$('dim').querySelectorAll('[data-cr]').forEach(q=>q.onclick=()=>act(()=>{d.cr=q.dataset.cr}));
  $('f-json').onchange=async e=>{const f=e.target.files[0];if(!f)return;let q=null;try{q=clean(JSON.parse(await f.text()))}catch(_){}if(!q)return say('Ese archivo no contiene un diseño válido.');act(()=>{S=q.S;T=q.T;cur=0;sel=null;lev=0});say('Diseño abierto. Puedes deshacerlo.')};
  const fit=()=>{const n=d.bins.length;d.bins=d.bins.filter(b=>b.x+b.w<=nx(d)&&b.y+b.d<=ny(d));if(n>d.bins.length)say(`Se han quitado ${n-d.bins.length} piezas que ya no cabían. Puedes deshacerlo.`)};
  bind($('dim'),k=>d[k],(k,v)=>act(()=>{d[k]=v;fit()}));
  $('f-dn').onchange=e=>act(()=>{d.n=e.target.value.trim()||'Cajón'});$('f-pre').onchange=e=>{const q=DR[e.target.value];if(q)act(()=>{[,d.W,d.D,d.H]=q;fit()})};
+ $('dkit').onclick=()=>act(()=>{if(demo)S=[];S.push(kit());cur=S.length-1;sel=null;lev=0;step=1});
  $('ddup').onclick=()=>act(()=>{const c=copy(d);c.id=uid();c.n+=' 2';c.ord=Date.now();S.push(c);cur=S.length-1;sel=null});
  $('dclr').onclick=()=>{act(()=>{d.bins=[];sel=null;lev=0});say('Cajón vacío. Puedes deshacerlo.')};$('ddel').onclick=()=>{act(()=>{S.splice(cur,1);cur=0;sel=null;lev=0});say('Cajón borrado. Puedes deshacerlo.')}}
 function tabs(){$('tabs').innerHTML=S.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===cur}">${esc(d.n)}</button>`).join('')+'<button id="newd">+ Cajón</button>';
  $('tabs').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;sel=null;lev=0;all()});
- $('newd').onclick=()=>act(()=>{const d=D();S.push({id:uid(),n:'Cajón '+(S.length+1),W:d.W,D:d.D,H:d.H,bed:d.bed,gap:d.gap,link:d.link,ord:Date.now(),bins:[]});cur=S.length-1;sel=null;lev=0;step=0})}
+ $('newd').onclick=()=>act(()=>{const d=D();S.push({id:uid(),n:'Cajón '+(S.length+1),W:d.W,D:d.D,H:d.H,bed:d.bed,gap:d.gap,link:d.link,rej:d.rej,cr:d.cr,ord:Date.now(),bins:[]});cur=S.length-1;sel=null;lev=0;step=0})}
 
-/* piezas */
-const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'pieza';
-const name=b=>`${slug(b.n)}_${b.w}x${b.d}_${fmt(Geo.total({...b,lid:0})).replace(',','.')}mm${own(b)?'_'+slug(cname(b)):''}`;
-/* reparte celdas en trozos que quepan en la cama contando el relleno de los extremos */
-function split(n,a,z,bed,t=0){for(let k=1;k<=n;k++){const cap=Array.from({length:k},(_,i)=>Math.max(1,Math.floor((bed-(i?0:a)-(i<k-1?t:z))/G+1e-6)));if(cap.reduce((s,c)=>s+c,0)<n)continue;const r=Array(k).fill(0);for(let q=0;q<n;q++){let j=-1;r.forEach((v,i)=>{if(v<cap[i]&&(j<0||v<r[j]))j=i});r[j]++}return r}return Array(n).fill(1)}
-function plates(d){const m=mar(d),t=d.link?Geo.TAB[2]:0,A=split(nx(d),m.x/2,m.x/2,d.bed,t),Z=split(ny(d),m.y,0,d.bed,t),r=[],K={};let x=0;
- A.forEach((w,i)=>{let y=0;Z.forEach((h,j)=>{const mg=[i?0:m.x/2,i<A.length-1?0:m.x/2,0,j?0:m.y],lk=d.link?[i?-1:0,i<A.length-1?1:0,j<Z.length-1?1:0,j?-1:0]:[0,0,0,0],k=[w,h,...mg,...lk].join();if(!K[k])K[k]=String.fromCharCode(65+Object.keys(K).length%26);r.push({x,y,w,h,mg,lk,c:K[k]});y+=h});x+=w});return r}
-function parts(d){const M=new Map(),put=(key,o)=>{const q=M.get(key);q?q.q++:M.set(key,{...o,q:1})};
- plates(d).forEach(p=>put('r'+p.c,{g:0,f:`rejilla_${p.c}_${p.w}x${p.h}`,n:`Rejilla ${p.c}`,s:`${p.w}×${p.h} celdas, ${fmt(p.w*G+p.mg[0]+p.mg[1])} × ${fmt(p.h*G+p.mg[3])} mm${p.mg.some(v=>v)?', con relleno':''}${p.lk.some(v=>v)?', con enganches':''}`,m:()=>Geo.plate(p.w,p.h,p.mg,p.lk)}));
- d.bins.forEach(b=>{const{id,x,y,obj,n,l,lid,...g}=b;put(JSON.stringify([n,g]),{g:1,f:name(b),n,s:`${b.w}×${b.d} celdas, ${fmt(Geo.total({...b,lid:0}))} mm de alto${Geo.iconSpots(b).length?', con icono':''}`,m:()=>Geo.bin(b),w:warns(b,d).length,c:col(b),cn:own(b)?cname(b):''});
-  if(lid)put(`t${b.w}x${b.d}${own(b)?b.c:''}${Geo.lidSpot(b)?JSON.stringify([b.ic,b.is,b.it,b.im,b.iv]):''}`,{g:2,c:own(b)?col(b):'#eef6f7',cn:own(b)?cname(b):'',f:`tapa_${b.w}x${b.d}${own(b)?'_'+slug(cname(b)):''}`,n:`Tapa-rejilla ${b.w}×${b.d}`,s:Geo.lidSpot(b)?'Con icono grabado':'Encaja en el borde de la caja',m:()=>Geo.lid(b)})});
- const used={};return[...M.values()].sort((a,b)=>a.g-b.g).map(p=>{const k=used[p.f]=(used[p.f]||0)+1;return k>1?{...p,f:p.f+'_v'+k}:p})}
-function list(){const d=D(),Q=parts(d),m=mar(d),k=150/Math.max(d.W,d.D);let last=-1;$('sum').textContent=`${Q.reduce((a,p)=>a+p.q,0)} piezas en ${Q.length} archivos`;
- const map=`<svg id="map" width="${d.W*k+4}" height="${d.D*k+4}" role="img" aria-label="Montaje de las rejillas, con el fondo del cajón arriba"><rect x="1" y="1" width="${d.W*k+2}" height="${d.D*k+2}" fill="#fff"/>${plates(d).map(p=>{const x=2+(p.x*G+(p.x?m.x/2:0))*k+.7,y=2+(p.y*G+(p.y?m.y:0))*k+.7,w=(p.w*G+p.mg[0]+p.mg[1])*k-1.4,h=(p.h*G+p.mg[3])*k-1.4;return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#7fd6ca"/>${p.mg[3]?`<rect x="${x}" y="${y}" width="${w}" height="${p.mg[3]*k}" fill="#0b2a33" fill-opacity=".6"/>`:''}<text x="${x+w/2}" y="${y+h/2+7}" text-anchor="middle" font-size="18" font-weight="700" fill="#0b2a33">${p.c}</text>`}).join('')}${plates(d).map(p=>{const X=2+(p.x*G+(p.x?m.x/2:0)+p.mg[0])*k,Y=2+(p.y*G+(p.y?m.y:0)+p.mg[3])*k,o=[];if(p.lk[1])for(let i=1;i<p.h;i++){const x=X+p.w*G*k,y=Y+i*G*k;o.push(`<path d="M${x-1} ${y-1.4}L${x+4.5} ${y-3}V${y+3}L${x-1} ${y+1.4}z"/>`)}if(p.lk[2])for(let i=1;i<p.w;i++){const x=X+i*G*k,y=Y+p.h*G*k;o.push(`<path d="M${x-1.4} ${y-1}L${x-3} ${y+4.5}H${x+3}L${x+1.4} ${y-1}z"/>`)}return o.join('')}).join('').replace(/<path /g,'<path fill="#e4512f" ')}</svg>`;
- $('parts').innerHTML=Q.map((p,i)=>{const h=p.g!==last?`<li class="t"><h2>${['Rejillas','Cajas y bandejas','Tapas'][last=p.g]}</h2>${p.g?'':map+`<small>Montaje visto desde arriba. La franja oscura es el relleno y va al fondo del cajón.${d.link?' Empieza por la esquina del fondo a la izquierda y ve bajando cada pieza sobre los triángulos de las anteriores.':''}</small>`}</li>`:'';return h+`<li><span class="big">${p.q}×</span><div><b>${p.c?`<i class="dot" style="background:${p.c}"></i>`:''}${esc(p.n)}</b><small>${p.s}${p.cn?', '+esc(p.cn.toLowerCase()):''}${p.w?' <span class="warn">revisar</span>':''}</small></div><button data-i="${i}" aria-label="Descargar ${esc(p.n)}">STL</button></li>`}).join('');
- $('parts').querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=Q[b.dataset.i];save(p.f+'.stl',Geo.stl(p.m()))})}
-const pack=ds=>{const F=[],L=[];ds.forEach((d,i)=>{const dir=ds.length>1?`${i+1}_${slug(d.n)}/`:'';L.push(`${d.n} (${d.W} x ${d.D} x ${d.H} mm)`);parts(d).forEach(p=>{F.push([dir+p.f+'.stl',Geo.stl(p.m())]);L.push(`  ${p.q} x ${p.f}.stl  ${p.n}${p.cn?' ('+p.cn+')':''}`)});L.push('')});F.push(['LISTA.txt',new TextEncoder().encode(L.join('\r\n'))]);return Geo.zip(F)};
-const web=!window.claude,viaA={save:async({filename,data})=>{const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data])),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3e4)}};
-/* diseño como archivo: al abrirlo se comprueba cada valor */
-const NUM={x:[0,40],y:[0,40],w:[1,40],d:[1,40],l:[0,20],u:[2,20],nx:[1,12],ny:[1,12],wall:[1.2,3],dia:[8,120],gap:[1.4,40],depth:[1.5,60],obj:[0,200],magD:[2,20],magH:[1,6],gr:[1,12],is:[6,200],it:[1,16],ih:[1,144],mag:[0,1],lip:[0,1],lid:[0,1],label:[0,1],scoop:[0,1],im:[0,1],iv:[0,1],ir:[0,1],ia:[0,1],il:[0,1]},INT=['x','y','w','d','l','u','nx','ny','it','ih'];
-const cn=(v,a,b,z)=>{v=Number(v);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):z},txt=(v,z)=>typeof v==='string'&&v.trim()?v.slice(0,40):z;
-function cleanBin(q){if(!q||!COL[q.kind])return null;const base=q.kind==='caja'?C0:q.kind==='pilas'?Q0:W0,b={...copy(base),kind:q.kind,id:uid(),n:txt(q.n,'Pieza'),x:0,y:0,w:1,d:1};
- for(const k in NUM)if(q[k]!=null){let v=cn(q[k],...NUM[k],b[k]);if(INT.includes(k))v=Math.round(v);if(v!=null)b[k]=v}
- if(q.kind==='pilas'){b.ds=(Array.isArray(q.ds)?q.ds:[]).slice(0,40).map(v=>cn(v,10,40,25));if(!b.ds.length)b.ds=[25];b.lip=b.lid=0}
- if(/^#[0-9a-f]{6}$/i.test(q.c||''))b.c=q.c;const i=q.ic;
- if(i&&Number.isInteger(i.w)&&Number.isInteger(i.h)&&i.w>0&&i.h>0&&i.w<=96&&i.h<=96&&typeof i.g==='string'&&i.g.length===i.w*i.h&&/^[.0-9a-f]+$/.test(i.g)){b.ic={w:i.w,h:i.h,g:i.g};b.is=b.is||36;b.it=b.it||8}else IK.forEach(k=>delete b[k]);return b}
-function clean(j){const ds=(Array.isArray(j&&j.S)?j.S:[]).slice(0,40).map((q,i)=>{const d={id:uid(),n:txt(q.n,'Cajón'),W:cn(q.W,43,1200,296),D:cn(q.D,43,1200,522),H:cn(q.H,20,400,86),bed:cn(q.bed,90,500,256),gap:cn(q.gap,0,10,2),link:q.link===0?0:1,ord:Date.now()+i,bins:[]};
-  (Array.isArray(q.bins)?q.bins:[]).slice(0,600).map(cleanBin).forEach(b=>{if(b&&free(d,b.x,b.y,b.w,b.d,b.l))d.bins.push(b)});return d});return ds.length?{S:ds,T:(Array.isArray(j.T)?j.T:[]).slice(0,200).map(cleanBin).filter(Boolean)}:null}
-let dl;(async()=>{if(web){dl=viaA;return}try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){dl=null}})();
-if(web)$('saved').textContent='Se guarda en este navegador';
-async function save(filename,data){if(!dl)return say(dl===null?'Aquí no se puede descargar. Abre esta página en el navegador con tu cuenta.':'Preparando las descargas, prueba en un momento.');
- try{await dl.save({filename,data});say('Descargado: '+filename)}catch(e){say(e.code==='declined'?'Descarga cancelada.':e.code==='rate_limited'?'Espera unos segundos y vuelve a probar.':'Esta app no deja guardar el archivo. Abre la página en el ordenador.')}}
-$('zip1').onclick=()=>save(`gridfinity_${slug(D().n)}.zip`,pack([D()]));$('zipA').onclick=()=>save('gridfinity_todos.zip',pack(S));
-$('test').onclick=()=>save('prueba_ajuste.zip',Geo.zip([['rejilla_1x2_saliente.stl',Geo.stl(Geo.plate(1,2,[0,0,0,0],[0,1,0,0]))],['rejilla_1x2_hueco.stl',Geo.stl(Geo.plate(1,2,[0,0,0,0],[-1,0,0,0]))],['caja_1x1_imprimir_2.stl',Geo.stl(Geo.bin({...C0,w:1,d:1,u:2}))]]));
+/* pedido */
+const nota=()=>{const p=presupuesto({S,prueba});$('np').textContent=p.n?euros(p.total):'';return p};
+/* plano de montaje de las rejillas, con el fondo del cajón arriba */
+const plano=d=>{const m=mar(d),k=150/Math.max(d.W,d.D);return `<svg class="map" width="${d.W*k+4}" height="${d.D*k+4}" role="img" aria-label="Montaje de las rejillas, con el fondo del cajón arriba"><rect x="1" y="1" width="${d.W*k+2}" height="${d.D*k+2}" fill="#fff"/>${plates(d).map(p=>{const x=2+(p.x*G+(p.x?m.x/2:0))*k+.7,y=2+(p.y*G+(p.y?m.y:0))*k+.7,w=(p.w*G+p.mg[0]+p.mg[1])*k-1.4,h=(p.h*G+p.mg[3])*k-1.4;return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#7fd6ca"/>${p.mg[3]?`<rect x="${x}" y="${y}" width="${w}" height="${p.mg[3]*k}" fill="#0b2a33" fill-opacity=".6"/>`:''}<text x="${x+w/2}" y="${y+h/2+7}" text-anchor="middle" font-size="18" font-weight="700" fill="#0b2a33">${p.c}</text>`}).join('')}${plates(d).map(p=>{const X=2+(p.x*G+(p.x?m.x/2:0)+p.mg[0])*k,Y=2+(p.y*G+(p.y?m.y:0)+p.mg[3])*k,o=[];if(p.lk[1])for(let i=1;i<p.h;i++){const x=X+p.w*G*k,y=Y+i*G*k;o.push(`<path d="M${x-1} ${y-1.4}L${x+4.5} ${y-3}V${y+3}L${x-1} ${y+1.4}z"/>`)}if(p.lk[2])for(let i=1;i<p.w;i++){const x=X+i*G*k,y=Y+p.h*G*k;o.push(`<path d="M${x-1.4} ${y-1}L${x-3} ${y+4.5}H${x+3}L${x+1.4} ${y-1}z"/>`)}return o.join('')}).join('').replace(/<path /g,'<path fill="#e4512f" ')}</svg>`};
+function list(){const p=nota(),fila=(a,b,c='')=>`<dt class="${c}">${a}</dt><dd class="eur ${c}">${b}</dd>`;
+ $('sum').textContent=p.n?`${p.n} piezas`:'Tu pedido está vacío';$('prov').hidden=!TIENDA.provisional;$('plz').textContent=TIENDA.plazo?`Plazo aproximado: ${TIENDA.plazo}.`:'';
+ $('tot').innerHTML=p.n?p.cajones.map(c=>fila(esc(c.d.n),euros(c.piezas.reduce((a,q)=>a+q.q*q.precio,0)))).join('')+(p.extra.length?fila('Prueba de ajuste',euros(p.extra.reduce((a,q)=>a+q.q*q.precio,0))):'')+fila('Preparación',euros(p.preparacion))+(p.ajuste?fila('Hasta el pedido mínimo',euros(p.ajuste)):'')+fila('Envío',p.sinEnvio?'por confirmar':euros(p.envio))+fila(`Total estimado <small>${esc([TIENDA.iva,p.sinEnvio?'sin envío':''].filter(Boolean).join(', '))}</small>`,euros(p.total),'big'):'';
+ $('test').setAttribute('aria-pressed',!!prueba);$('test').textContent=prueba?'Prueba de ajuste añadida':'Añadir prueba de ajuste';
+ $('medt').textContent='He medido por dentro y son correctas estas medidas: '+S.map(d=>`${d.n}, ${fmt(d.W)} × ${fmt(d.D)} × ${fmt(d.H)} mm`).join('; ')+'.';
+ $('send').disabled=!p.n||!TIENDA.abierta||enviando;$('send').textContent=!TIENDA.abierta?'Pedidos en pausa':enviando?'Enviando…':'Enviar pedido';
+ $('parts').innerHTML=p.cajones.map(c=>`<li class="t"><h2>${esc(c.d.n)}</h2>${c.d.rej?plano(c.d)+`<small>Plano de montaje visto desde arriba. La franja oscura es relleno y va al fondo del cajón.</small>`:''}</li>`+c.piezas.map(q=>`<li><span class="big">${q.q}×</span><div><b><i class="dot" style="background:${q.c}"></i>${esc(q.n)}</b><small>${q.s}, ${q.cn.toLowerCase()}${q.w?' <span class="warn">revisar</span>':''}</small></div><span class="eur">${euros(q.q*q.precio)}</span></li>`).join('')).join('');return p}
+$('test').onclick=()=>{prueba=prueba?0:1;persist();all()};
+let enviando=false,clave=null;
+$('of').onsubmit=async e=>{e.preventDefault();if(enviando)return;const f=e.target,v=Object.fromEntries(new FormData(f)),err=(t,k)=>{$('oerr').textContent=t;if(k)f.elements[k].focus()},p=presupuesto({S,prueba});err('');
+ if(p.avisos)return err('Hay piezas con avisos, marcadas con «revisar». Corrígelas en Distribuir antes de enviar.');
+ for(const[k,t]of[['nombre','tu nombre'],['telefono','tu teléfono'],['correo','tu correo'],['direccion','tu dirección'],['cp','el código postal'],['ciudad','la localidad'],['provincia','la provincia']])if(!v[k].trim())return err(`Falta ${t}.`,k);
+ if(!/^\+?[\d\s-]{9,}$/.test(v.telefono.trim()))return err('Revisa el teléfono.','telefono');if(!f.elements.correo.validity.valid)return err('Revisa el correo.','correo');if(!/^\d{5}$/.test(v.cp.trim()))return err('El código postal tiene cinco cifras.','cp');
+ if(!v.medido)return err('Confirma que has medido el cajón.','medido');if(!v.acepto)return err('Marca la casilla sobre las piezas a medida.','acepto');
+ const{medido,acepto,web,...cliente}=v,diseno={S,prueba},huella=JSON.stringify([cliente,diseno]);if(!clave||clave.h!==huella)clave={h:huella,id:crypto.randomUUID()};/* si se reintenta, el servidor no lo duplica */
+ enviando=true;list();let r=null;
+ try{const q=await fetch('api/pedidos',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({clave:clave.id,web,cliente,diseno,total:p.total,tarifas:TIENDA.version})});r=await q.json().catch(()=>null);if(!q.ok||!r||!r.numero)throw Error(r&&r.error||'')}catch(x){enviando=false;list();return err((x instanceof TypeError?'':x.message)||'No se ha podido enviar. Tu diseño sigue guardado: prueba de nuevo en un momento.')}
+ enviando=false;clave=null;f.reset();list();$('ord').hidden=true;$('done').hidden=false;
+ $('done').innerHTML=`<h2>Pedido ${r.numero} recibido</h2><p>Gracias, ${esc(cliente.nombre.trim().split(' ')[0])}. César revisará las piezas y te escribirá para confirmarte el importe y el plazo. Después podrás pagar por Bizum.</p><p>Total estimado: <b>${euros(p.total)}</b></p><button id="otra">Volver a mi diseño</button>`;
+ $('otra').onclick=()=>{$('done').hidden=true;$('ord').hidden=false;step=1;all()};scrollTo(0,0)};
+function save(filename,data){const u=URL.createObjectURL(new Blob([data])),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3e4);say('Descargado: '+filename)}
 
 /* 3D: un solo lienzo que se mueve entre el cajón y el editor */
 const cv=document.createElement('canvas');cv.style.height='100%';cv.setAttribute('aria-label','Vista 3D; arrastra para girar');
@@ -366,8 +331,8 @@ const mesh=(t,c,x,y,z=0)=>{const g=new THREE.BufferGeometry();g.setAttribute('po
 function solid(){if(!R)return;const ed=$('ed').open&&E,on=ed||(step===1&&v3d);if(!on)return;const h=ed?$('ehost'):$('host');if(cv.parentNode!==h)h.append(cv);
  const d=D(),k=JSON.stringify(ed?[E.b]:d);if(k===key3)return paint();key3=k;
  if(grp){sc.remove(grp);grp.traverse(m=>{if(m.geometry){m.geometry.dispose();m.material.dispose()}})}grp=new THREE.Group();
- const one=(b,x,y,z,lift)=>{mesh(Geo.bin(b),col(b),x,y,z);if(b.lid)mesh(Geo.lid(b),own(b)?col(b):'#eef6f7',x,y,z+Geo.height(b)+lift)};
- if(ed)one(E.b,0,0,0,24);else{const Y=ny(d)*G;plates(d).forEach(p=>mesh(Geo.plate(p.w,p.h,p.mg,p.lk),'#dfe9ec',p.x*G,Y-(p.y+p.h)*G));d.bins.forEach(b=>one(b,b.x*G+.25,Y-(b.y+b.d)*G+.25,under(d,b).z+.1,.1))}
+ const one=(b,x,y,z,lift)=>{mesh(Geo.bin(b),col(b),x,y,z);if(b.lid)mesh(Geo.lid(b),col(b),x,y,z+Geo.height(b)+lift)};
+ if(ed)one(E.b,0,0,0,24);else{const Y=ny(d)*G;if(d.rej)plates(d).forEach(p=>mesh(Geo.plate(p.w,p.h,p.mg,p.lk),colorRejilla(d),p.x*G,Y-(p.y+p.h)*G));d.bins.forEach(b=>one(b,b.x*G+.25,Y-(b.y+b.d)*G+.25,under(d,b).z+.1,.1))}
  const x=new THREE.Box3().setFromObject(grp),c=x.getCenter(new THREE.Vector3());rad=x.getSize(c.clone()).length()/2;grp.position.set(-c.x,-c.y,-c.z);sc.add(grp);paint()}
 let pt=null;cv.onpointerdown=e=>{pt=[e.clientX,e.clientY];try{cv.setPointerCapture(e.pointerId)}catch(_){}};
 cv.onpointermove=e=>{if(!pt)return;yaw-=(e.clientX-pt[0])*.01;pit=Math.max(.05,Math.min(1.5,pit+(e.clientY-pt[1])*.008));pt=[e.clientX,e.clientY];paint()};cv.onpointerup=cv.onpointercancel=()=>{pt=null};
@@ -375,7 +340,7 @@ cv.onpointermove=e=>{if(!pt)return;yaw-=(e.clientX-pt[0])*.01;pit=Math.max(.05,M
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{step=+b.dataset.go;all();scrollTo(0,0)});
 function all(){cur=Math.min(cur,S.length-1);[0,1,2].forEach(i=>{$('s'+i).hidden=i!==step});document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.go===step));
  tabs();$('undo').disabled=!hist.length;$('redo').disabled=!fut.length;
- if(step===0)dims();if(step===2)list();if(step===1){levels();$('stage').hidden=v3d;$('host').hidden=!v3d;$('bar').hidden=v3d;if(!v3d){draw();bar()}}solid()}
+ if(step===0)dims();if(step===2)list();else nota();if(step===1){levels();$('stage').hidden=v3d;$('host').hidden=!v3d;$('bar').hidden=v3d;if(!v3d){draw();bar()}}solid()}
 all();if(E){form();$('ed').showModal();solid()}
 const ro=new ResizeObserver(()=>{if(step===1&&!v3d)draw();if(R)paint()});ro.observe(document.body);
 }

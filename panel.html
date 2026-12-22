@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedidos</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:dark;--bg:#0a3743;--deep:#072832;--line:#2f7082;--ink:#fff;--soft:#c5dde3;--acc:#ff7a5c;--dark:#0b2a33}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:16px;display:grid;gap:14px}h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:19px}small,label{color:var(--soft);font-size:14px}
+button,input,select,textarea,a.b{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;min-height:44px;padding:0 13px;max-width:100%}
+textarea{width:100%;padding:10px 13px;min-height:70px}input,select{width:100%}button,a.b{cursor:pointer;font-weight:600}a.b{display:inline-flex;align-items:center;text-decoration:none}
+.go{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--dark)!important}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.card{background:var(--deep);border-radius:14px;padding:14px;display:grid;gap:12px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.warn{color:#ffd166;font-weight:600}
+#lista button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:12px;text-align:left;align-items:center;padding:10px 14px;background:var(--deep)}
+#lista{display:grid;gap:8px}.pill{border:1px solid var(--line);border-radius:99px;padding:1px 10px;font-size:14px}.pill.nuevo{background:#ffd166;color:var(--dark);border-color:#ffd166}
+table{width:100%;border-collapse:collapse}td{padding:7px 6px 7px 0;border-top:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;white-space:nowrap;padding-right:0}.dot{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid #fff;margin-right:7px;vertical-align:-1px}pre{white-space:pre-wrap;font:inherit;margin:0}
+</style></head><body><main>
+<form id="gate" class="card" hidden><h1>Pedidos</h1><label>Clave del panel<input id="clave" type="password" autocomplete="current-password"></label><button class="go">Entrar</button></form>
+<p id="err" class="warn" role="alert"></p>
+<section id="dentro" hidden><div class="row sp" style="margin-bottom:12px"><h1>Pedidos</h1><div class="row"><button id="act">Actualizar</button><button id="salir">Salir</button></div></div><div id="lista"></div></section>
+<section id="uno" style="display:grid;gap:14px" hidden></section>
+</main>
+<script src="earcut.js"></script><script src="geo.js"></script><script src="tarifas.js"></script><script src="piezas.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),{euros,horas,fmt}=Piezas;
+const ESTADOS=['nuevo','confirmado','pagado','imprimiendo','enviado','cancelado'],fecha=t=>new Date(t).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'});
+const ver=i=>['gate','dentro','uno'].forEach(k=>{$(k).hidden=k!==i});
+async function api(r,method='GET',o){let q;try{q=await fetch('api/panel/'+r,{method,headers:o?{'content-type':'application/json'}:{},body:o?JSON.stringify(o):undefined})}catch(e){throw Error('Sin conexión.')}
+ const j=await q.json().catch(()=>({}));if(q.status===401&&r!=='entrar')ver('gate');if(!q.ok)throw Error(j.error||'Algo ha fallado.');return j}
+const con=f=>async(...a)=>{$('err').textContent='';try{await f(...a)}catch(e){$('err').textContent=e.message}};
+const cargar=con(async()=>{const{pedidos}=await api('pedidos');ver('dentro');
+ $('lista').innerHTML=pedidos.map(p=>`<button data-n="${p.numero}"><b>${p.numero}</b><span>${esc(p.nombre)}<br><small>${fecha(p.creado)}</small></span><span style="text-align:right"><span class="pill ${esc(p.estado)}">${esc(p.estado)}</span><br>${euros(p.importe??p.total)}</span></button>`).join('')||'<p>Todavía no hay pedidos.</p>';
+ $('lista').querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>abrir(b.dataset.n))});
+$('gate').onsubmit=e=>{e.preventDefault();con(async()=>{await api('entrar','POST',{clave:$('clave').value});$('clave').value='';await cargar()})()};
+$('act').onclick=cargar;$('salir').onclick=con(async()=>{await api('salir','POST',{});ver('gate')});
+const wa=t=>{const n=t.replace(/[^\d+]/g,'');return n.startsWith('+')?n.slice(1):n.startsWith('00')?n.slice(2):n.length===9?'34'+n:n};
+const abrir=con(async n=>{
+ const p=await api('pedidos/'+n),c=p.cliente,q=Piezas.clean(p.diseno),r=q&&Piezas.presupuesto(q),el=$('uno');ver('uno');scrollTo(0,0);
+ const perdidas=q?p.diseno.S.reduce((a,d)=>a+d.bins.length,0)-q.S.reduce((a,d)=>a+d.bins.length,0):0;
+ el.innerHTML=`<div class="row sp"><h1>Pedido ${p.numero}</h1><button id="volver">Volver</button></div>
+ <div class="card"><h2>Cliente</h2><pre>${esc(c.nombre)}\n${esc(c.direccion)}\n${esc(c.cp)} ${esc(c.ciudad)}, ${esc(c.provincia)}\n${esc(c.telefono)}\n${esc(c.correo)}</pre>${c.notas?`<p><small>Notas del cliente</small><br>${esc(c.notas)}</p>`:''}<small>Recibido el ${fecha(p.creado)}</small></div>
+ ${r?`<div class="card"><h2>${r.n} piezas · ${Math.round(r.gramos)} g · ${horas(r.horas)}</h2>${r.avisos?`<p class="warn">${r.avisos} piezas con avisos: revísalas antes de imprimir.</p>`:''}${perdidas?`<p class="warn">Se han descartado ${perdidas} piezas que no caben o no son válidas.</p>`:''}${Math.abs(r.total-p.total)>.01?`<p class="warn">El cliente vio ${euros(p.total)} con las tarifas «${esc(p.tarifas)}». Con las actuales son ${euros(r.total)}.</p>`:''}
+ ${[...r.cajones.map(x=>[`${x.d.n}, ${fmt(x.d.W)} × ${fmt(x.d.D)} × ${fmt(x.d.H)} mm`,x.piezas]),...(r.extra.length?[['Prueba de ajuste',r.extra]]:[])].map(([t,ps])=>`<div><b>${esc(t)}</b><table>${ps.map(x=>`<tr><td><i class="dot" style="background:${x.c}"></i>${x.q} × ${esc(x.n)}${x.w?' <span class="warn">revisar</span>':''}<br><small>${x.s}, ${x.cn.toLowerCase()}</small></td><td>${Math.round(x.gramos*x.q)} g<br><small>${horas(x.horas*x.q)}</small></td></tr>`).join('')}</table></div>`).join('')}
+ <p>Piezas ${euros(r.piezas)} + preparación ${euros(r.preparacion+r.ajuste)} + envío ${r.sinEnvio?'por confirmar':euros(r.envio)} = <b>${euros(r.total)}</b></p>
+ <button class="go" id="zip">Descargar ZIP para imprimir</button></div>`:'<p class="warn">No se puede leer el diseño de este pedido.</p>'}
+ <form class="card" id="cambios"><h2>Seguimiento</h2><div class="f"><label>Estado<select name="estado">${ESTADOS.map(e=>`<option ${e===p.estado?'selected':''}>${e}</option>`).join('')}</select></label><label>Importe final (€)<input name="importe" inputmode="decimal" value="${esc(p.importe==null?'':String(p.importe).replace('.',','))}" placeholder="${r?fmt(r.total):''}"></label><label>Número de seguimiento<input name="seguimiento" maxlength="120" value="${esc(p.seguimiento)}"></label></div><label>Notas tuyas<textarea name="notas" maxlength="2000">${esc(p.notas)}</textarea></label>
+ <div class="row"><button class="go">Guardar</button><a class="b" id="wa" target="_blank" rel="noopener">WhatsApp</a><a class="b" id="ma">Correo</a><button type="button" id="borrar">Borrar pedido</button></div><small id="ok" role="status"></small></form>`;
+ const f=$('cambios'),num=()=>{const v=f.importe.value.trim().replace(',','.');return v===''?null:Number(v)};
+ const enlaces=()=>{const e=f.estado.value,i=num()??(r?r.total:p.total),hola=`Hola, ${c.nombre.split(' ')[0]}. `,t=hola+(e==='enviado'?`Tu pedido ${p.numero} ya está enviado.${f.seguimiento.value?` Seguimiento: ${f.seguimiento.value}`:''}`:e==='pagado'||e==='imprimiendo'?`He recibido el pago de tu pedido ${p.numero}. Ya está en marcha.`:`He revisado tu pedido ${p.numero} de Gridfinity. El importe final es ${euros(i)}, envío incluido. Si te parece bien, puedes pagarlo por Bizum a este número y empiezo a imprimir.`);
+  $('wa').href=`https://wa.me/${wa(c.telefono)}?text=${encodeURIComponent(t)}`;$('ma').href=`mailto:${encodeURIComponent(c.correo)}?subject=${encodeURIComponent('Tu pedido '+p.numero)}&body=${encodeURIComponent(t.replace(' a este número',''))}`};
+ enlaces();f.oninput=()=>{enlaces();$('ok').textContent=''};
+ f.onsubmit=e=>{e.preventDefault();con(async()=>{const i=num();if(Number.isNaN(i))throw Error('El importe no es un número.');await api('pedidos/'+n,'PATCH',{estado:f.estado.value,importe:i,seguimiento:f.seguimiento.value,notas:f.notas.value});$('ok').textContent='Guardado.'})()};
+ $('volver').onclick=cargar;
+ let seguro=false;$('borrar').onclick=con(async()=>{if(!seguro){seguro=true;$('borrar').textContent='Pulsa otra vez para borrarlo';return}await api('pedidos/'+n,'DELETE');await cargar()});
+ if(r)$('zip').onclick=()=>{const z=Geo.zip(Piezas.archivos(q,[`Pedido ${p.numero}`,`Recibido: ${fecha(p.creado)}`])),u=URL.createObjectURL(z),a=document.createElement('a');a.href=u;a.download=`pedido-${String(p.numero).padStart(4,'0')}.zip`;a.click();setTimeout(()=>URL.revokeObjectURL(u),3e4)}});
+cargar();
+}
+</script></body></html>

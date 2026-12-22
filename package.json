@@ -1,0 +1,11 @@
+{
+  "name": "gridfinity-tienda",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test pruebas/*.test.js",
+    "base": "wrangler d1 execute gridfinity-pedidos --local --file servidor/esquema.sql",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": { "wrangler": "4.177.0" }
+}

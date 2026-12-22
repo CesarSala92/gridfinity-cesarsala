@@ -1,0 +1,13 @@
+name = "gridfinity-tienda"
+main = "servidor/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gridfinity-pedidos"
+database_id = "PENDIENTE"   # lo da «wrangler d1 create gridfinity-pedidos»
