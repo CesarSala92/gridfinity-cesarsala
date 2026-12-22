@@ -29,6 +29,7 @@ Todo funciona en el navegador. El diseño se guarda en ese dispositivo; para lle
 ## Archivos
 
 - `index.html`: interfaz
+- `ejemplos.js`: los cinco cajones de ejemplo
 - `geo.js`: geometría de las piezas y exportación a STL y ZIP
 - `earcut.js`, `three.min.js`: librerías de terceros (ver `LICENCIAS-DE-TERCEROS.txt`)
 

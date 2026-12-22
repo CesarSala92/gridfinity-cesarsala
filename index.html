@@ -74,7 +74,7 @@ dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:760px;max-heig
 <dialog id="add" aria-label="Añadir pieza"><div class="top row sp"><h2 id="addt">Añadir pieza</h2><button data-close>Cerrar</button></div><div class="in"><button class="go" id="fresh">Crear una caja a medida</button><div id="lib"></div></div></dialog>
 <dialog id="ed" aria-label="Editor de cajas"><div class="top"><div class="row sp" style="margin-bottom:8px"><h2>Editor de cajas</h2><button data-close>Cancelar</button></div><div id="ehost" style="height:min(27vh,250px)"></div><div id="esum" style="margin-top:8px"></div></div><div class="in" id="ef"></div><div class="foot"><button id="edl">STL</button><button id="etpl">A Mis cajas</button><button class="go" id="eok">Aplicar</button></div></dialog>
 
-<script src="earcut.js"></script><script src="geo.js"></script>
+<script src="earcut.js"></script><script src="geo.js"></script><script src="ejemplos.js"></script>
 <script src="three.min.js"></script>
 <script>
 {
@@ -93,9 +93,7 @@ const PRE=[
  {n:'Pila 25',...Q0},{n:'Pila 32',...Q0,ds:[32]},{n:'Pila 40',...Q0,ds:[40]},{n:'Pilas 25, 32 y 40',...Q0,w:3,ds:[25,32,40]}];
 const DR=[['ALEX 5 cajones, bajo',296,522,86],['ALEX 5 cajones, alto',296,522,132],['ALEX 9 cajones (mide el alto)',296,423,86],['ALEX con ruedas, bajo',600,423,66]];
 const mk=(p,x,y,o)=>({...copy(p),id:uid(),x,y,...o}),P=(i,x,y,o)=>mk(PRE[i],x,y,o);
-const sample=()=>[
- {id:uid(),n:'Minis',W:296,D:522,H:86,bed:256,gap:2,ord:0,bins:[P(0,0,0),P(1,0,4),P(2,4,0,{w:3}),P(5,4,4,{d:3}),P(6,4,7),P(7,0,8,{d:4}),P(8,2,8,{d:2,u:5}),P(8,2,10,{d:2,u:5}),P(8,2,8,{d:4,u:4,l:1,n:'Caja apilada',nx:2})]},
- {id:uid(),n:'Pinturas',W:296,D:522,H:132,bed:256,gap:2,ord:1,bins:[P(3,0,0),P(3,0,4),P(4,4,0,{w:3}),P(4,4,4,{w:3})]}];
+const sample=()=>copy(EJEMPLOS).map((d,i)=>({...d,id:uid(),bed:256,gap:2,ord:Date.now()+i,bins:d.bins.map(b=>({...b,id:uid()}))}));
 const up=d=>{if(d.gap==null)d.gap=2;if(d.link==null)d.link=1;delete d.fill;d.bins.forEach(b=>{b.l=b.l||0;if(b.kind==='caja'&&!b.wall){b.wall=1.2;b.lip=1;b.lid=0}});return d};
 let S=null,T=[],cur=0,sel=null,step=1,lev=0,v3d=false,hist=[],fut=[],touched=false,demo=false,cell=null,E=null;
 const LS='gf-alex-v1';
@@ -308,13 +306,14 @@ function dims(){const d=D(),p=DR.findIndex(q=>q[1]===d.W&&q[2]===d.D&&q[3]===d.H
  <div class="f">${num('W','Ancho interior (mm)',d.W,43,1200,1)}${num('D','Fondo interior (mm)',d.D,43,1200,1)}${num('H','Alto útil (mm)',d.H,20,400,1)}</div><small>Medidas orientativas, publicadas por la comunidad. Mide tu cajón en el punto más estrecho.</small></div>
  <div class="card"><h2>Rejilla de ${nx(d)} × ${ny(d)} celdas</h2><p>Ocupa ${fmt(nx(d)*G+m.x)} × ${fmt(ny(d)*G+m.y)} mm. ${m.y?`Lleva ${fmt(m.y)} mm macizos al fondo${m.x?` y ${fmt(m.x/2)} mm a cada lado`:''}, unidos a la propia rejilla.`:m.x?`Lleva ${fmt(m.x/2)} mm macizos a cada lado.`:'No necesita relleno.'}</p>
  ${gx<d.gap-.05||gy<d.gap-.05?`<p class="warn">Aquí la holgura real es de ${fmt(Math.min(gx,gy))} mm: con ${fmt(d.gap)} mm perderías una fila de celdas.</p>`:''}<div class="f">${num('gap','Holgura total (mm)',d.gap,0,10,.5,'Repartida entre los dos lados')}${num('bed','Cama de la impresora (mm)',d.bed,90,500,1)}</div><div class="row">${tog('link','Enganches entre rejillas',d.link)}</div><small>Triángulos en cola de milano que unen cada rejilla con la de al lado.</small></div>
- <div class="row"><button id="ddup">Duplicar cajón</button><button id="dclr">Vaciar cajón</button><button id="ddel" ${S.length<2?'disabled':''}>Borrar cajón</button></div>
+ <div class="row"><button id="dej">Añadir los 5 ejemplos</button><button id="ddup">Duplicar cajón</button><button id="dclr">Vaciar cajón</button><button id="ddel" ${S.length<2?'disabled':''}>Borrar cajón</button></div>
  <div class="card"><h2>Copia del diseño</h2><small>Guarda todos los cajones y Mis cajas en un archivo, para pasarlos a otro dispositivo o compartirlos.</small><div class="row"><button id="jout">Guardar archivo</button><label class="up">Abrir archivo<input type="file" id="f-json" accept=".json,application/json"></label></div></div>`;
  $('jout').onclick=()=>save('diseno_gridfinity.json',JSON.stringify({S,T}));
  $('f-json').onchange=async e=>{const f=e.target.files[0];if(!f)return;let q=null;try{q=clean(JSON.parse(await f.text()))}catch(_){}if(!q)return say('Ese archivo no contiene un diseño válido.');act(()=>{S=q.S;T=q.T;cur=0;sel=null;lev=0});say('Diseño abierto. Puedes deshacerlo.')};
  const fit=()=>{const n=d.bins.length;d.bins=d.bins.filter(b=>b.x+b.w<=nx(d)&&b.y+b.d<=ny(d));if(n>d.bins.length)say(`Se han quitado ${n-d.bins.length} piezas que ya no cabían. Puedes deshacerlo.`)};
  bind($('dim'),k=>d[k],(k,v)=>act(()=>{d[k]=v;fit()}));
  $('f-dn').onchange=e=>act(()=>{d.n=e.target.value.trim()||'Cajón'});$('f-pre').onchange=e=>{const q=DR[e.target.value];if(q)act(()=>{[,d.W,d.D,d.H]=q;fit()})};
+ $('dej').onclick=()=>{act(()=>{cur=S.length;S.push(...sample().map(up));sel=null;lev=0;step=1});say('Ejemplos añadidos. Puedes deshacerlo.')};
  $('ddup').onclick=()=>act(()=>{const c=copy(d);c.id=uid();c.n+=' 2';c.ord=Date.now();S.push(c);cur=S.length-1;sel=null});
  $('dclr').onclick=()=>{act(()=>{d.bins=[];sel=null;lev=0});say('Cajón vacío. Puedes deshacerlo.')};$('ddel').onclick=()=>{act(()=>{S.splice(cur,1);cur=0;sel=null;lev=0});say('Cajón borrado. Puedes deshacerlo.')}}
 function tabs(){$('tabs').innerHTML=S.map((d,i)=>`<button data-i="${i}" aria-pressed="${i===cur}">${esc(d.n)}</button>`).join('')+'<button id="newd">+ Cajón</button>';
