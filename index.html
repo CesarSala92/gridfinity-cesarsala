@@ -21,7 +21,7 @@ button{cursor:pointer;font-weight:600}button:disabled{opacity:.35;cursor:default
 </style></head><body>
 <style>.lock body>*:not(#gate){display:none!important}#gate{display:none}.lock #gate{display:grid;gap:14px;align-content:center;min-height:90vh;max-width:380px;margin:auto;padding:16px}#gate input{width:100%;min-height:50px;font-size:18px}#gate button{min-height:50px}</style>
 <form id="gate"><h1>Gridfinity César Sala</h1><label for="code">Escribe el código de acceso</label><input id="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus><button class="go">Entrar</button><p id="gerr" class="warn" role="alert"></p><p><small>Creado por César Sala · <a style="color:#fff" href="https://www.linkedin.com/in/cesarsala" target="_blank" rel="noopener">LinkedIn</a></small></p></form>
-<script>{const K='gf-acceso',H='f2b255db279b756db747612a4c4032d9f195cf14ac24fe2d007a01486f50467a',root=document.documentElement,open=()=>{root.classList.remove('lock')};
+<script>{const K='gf-acceso',H='27a9089c565054eea14c777c9ffede4e3398b213c847540ced734bb0a3d9bfef',root=document.documentElement,open=()=>{root.classList.remove('lock')};
 let ok='';try{ok=localStorage.getItem(K)}catch(e){}if(ok===H)open();
 document.getElementById('gate').onsubmit=async e=>{e.preventDefault();const i=document.getElementById('code'),b=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('gridfinity|'+i.value.trim().toLowerCase()))),x=[...b].map(v=>v.toString(16).padStart(2,'0')).join('');
 if(x===H){try{localStorage.setItem(K,H)}catch(_){}i.value='';open()}else{document.getElementById('gerr').textContent='Ese código no es correcto.';i.select()}}}</script>
