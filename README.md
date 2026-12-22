@@ -2,6 +2,8 @@
 
 **Úsalo aquí:** https://cesarsala92.github.io/gridfinity-cesarsala/
 
+La web pide un código de acceso.
+
 Generador web de Gridfinity para cajoneras IKEA ALEX (o cualquier cajón). Diseñas la distribución desde el móvil o el ordenador y descargas los STL listos para imprimir.
 
 ## Qué hace
